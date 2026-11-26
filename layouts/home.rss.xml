@@ -1,21 +1,30 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+{{- /* WebSub hub: Google runs pubsubhubbub.appspot.com and fetches the feed as soon as CI pings it after deploy. */ -}}
+{{- $hub := site.Params.websub_hub | default "https://pubsubhubbub.appspot.com/" -}}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>{{ .Site.Title }}</title>
     <link>{{ .Site.BaseURL }}</link>
     <description>{{ .Site.Params.description }}</description>
     <copyright>Copyright {{ .Site.Params.copyright_start | default 2019 }}-{{ now.Year }} {{ .Site.Params.author }}. AI training prohibited. {{ "ai-policy.txt" | absURL }}</copyright>
-    <language>{{ .Site.Language.LanguageCode }}</language>
+    <language>{{ .Site.Language.Locale }}</language>
     <atom:link href="{{ "index.xml" | absURL }}" rel="self" type="application/rss+xml"/>
+    <atom:link href="{{ $hub }}" rel="hub"/>
+    {{- with $posts }}
+    {{- $fresh := (index . 0).Lastmod }}
+    {{- range . }}{{ if gt .Lastmod $fresh }}{{ $fresh = .Lastmod }}{{ end }}{{ end }}
+    <lastBuildDate>{{ $fresh.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
     <ttl>60</ttl>
-    {{- range where site.RegularPages "Section" "posts" | first 20 }}
+    {{- range $posts }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
       <guid isPermaLink="true">{{ .Permalink }}</guid>
       <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
-      <description>{{ .Summary | plainify | truncate 200 }}</description>
-      <author>{{ .Site.Params.author }}</author>
+      <description>{{ .Description | default (.Summary | plainify | truncate 200) }}</description>
+      <dc:creator>{{ .Site.Params.author }}</dc:creator>
     </item>
     {{- end }}
   </channel>

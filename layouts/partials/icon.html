@@ -1,5 +1,6 @@
 <svg class="icon{{ with .class }} {{ . }}{{ end }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 {{- if eq .name "arrow" -}}<path d="M5 12h14m-6-6 6 6-6 6"/>
+{{- else if eq .name "arrow-down" -}}<path d="M12 5v14m-6-6 6 6 6-6"/>
 {{- else if eq .name "external" -}}<path d="M14 4h6v6m0-6L10 14M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>
 {{- else if eq .name "clock" -}}<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>
 {{- else if eq .name "code" -}}<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/>

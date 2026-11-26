@@ -81,3 +81,9 @@ jobs:
           chmod +x scripts/indexnow.sh
           scripts/indexnow.sh
 
+      - name: Notify WebSub hub (Google)
+        continue-on-error: true
+        run: |
+          chmod +x scripts/websub.sh
+          scripts/websub.sh
+

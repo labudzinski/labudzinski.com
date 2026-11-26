@@ -3,7 +3,7 @@
   <section class="page-section home-posts" id="wpisy" aria-labelledby="section-blog">
     <div class="section-heading">
       {{ partial "section_head.html" (dict "title" "Najnowsze wpisy" "id" "section-blog") }}
-      <a class="text-link" href="{{ "/posts/" | relURL }}">Archiwum <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="{{ "/posts/" | relURL }}">Archiwum {{ partial "icon.html" (dict "name" "arrow") }}</a>
     </div>
     {{ partial "post_list.html" (dict "context" . "section" "posts" "limit" 7 "feature_first" true "show_more" true "show_more_text" "Wszystkie wpisy →" "show_more_url" "/posts/") }}
   </section>

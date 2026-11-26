@@ -1,7 +1,7 @@
 baseURL = 'https://labudzinski.com/'
 defaultContentLanguage = 'pl'
 defaultContentLanguageInSubdir = false
-languageCode = 'pl-PL'
+locale = 'pl-PL'
 title = 'Dominik Labudzinski'
 enableRobotsTXT = true
 enableGitInfo = true
@@ -11,16 +11,14 @@ summaryLength = 55
   lastmod = ['lastmod', 'date']
 
 [languages.pl]
-languageCode = 'pl-PL'
-languageName = 'Polski'
+label = 'Polski'
 locale = 'pl-PL'
 weight = 1
 title = 'Dominik Labudzinski'
 
 # Prepared for future multilingual expansion (disabled until content exists).
 [languages.en]
-languageCode = 'en-US'
-languageName = 'English'
+label = 'English'
 locale = 'en-US'
 weight = 2
 title = 'Dominik Labudzinski'
@@ -32,7 +30,7 @@ disabled = true
 
 [module]
   [module.hugoVersion]
-    min = '0.146.0'
+    min = '0.158.0'
 
   [[module.mounts]]
     source = 'content'

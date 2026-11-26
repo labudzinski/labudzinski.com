@@ -89,6 +89,8 @@ main { flex: 1; min-width: 0; }
 .site-hero__name { max-width: 100%; margin: 0 0 12px; font: 700 36px/1.15 var(--font); letter-spacing: -.025em; text-wrap: pretty; }
 .site-hero__lead { max-width: 100%; margin: 0 0 16px; color: var(--text-secondary); text-wrap: pretty; }
 .site-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.site-hero__actions .button { gap: 8px; }
+.site-hero__actions .icon, .text-link .icon { width: 16px; height: 16px; }
 .site-hero__experience { margin: 12px 0 0; color: var(--text-tertiary); font: 400 12px/1.35 var(--font); }
 .button, .shop-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 10px 20px; border: 1px solid transparent; border-radius: var(--radius-full); font: 590 15px/1.45 var(--font); text-decoration: none; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
 .button--primary, .shop-btn--allegro { background: var(--accent-fill); color: var(--accent-contrast); border-color: var(--accent-fill); }

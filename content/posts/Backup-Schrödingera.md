@@ -30,6 +30,7 @@ title: Backup Schrödingera
 toc: false
 slug: backup-schrodingera
 aliases:
+  - /Backup-Schrödingera/
   - /posts/backup-schrödingera/
 description: "Backup, którego nie odtwarzasz, jest i nie jest jednocześnie. O kopii zapasowej, która istnieje tylko na papierze."
 ---

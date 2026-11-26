@@ -1,6 +1,6 @@
 <nav class="site-nav" id="site-navigation" aria-label="Główne menu">
   <ul class="site-nav__list">
-    {{- range site.Data.nav.entries -}}
+    {{- range hugo.Data.nav.entries -}}
       {{- $active := false -}}
       {{- if eq .url "/" -}}
         {{- $active = or $.IsHome (eq $.Section "posts") (eq $.Section "tags") -}}

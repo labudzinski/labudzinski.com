@@ -30,6 +30,7 @@ title: Przechowywanie haseł w bazie
 toc: false
 slug: przechowywanie-hasel-w-bazie
 aliases:
+  - /Przechowywanie-haseł-w-bazie/
   - /posts/przechowywanie-haseł-w-bazie/
 description: "Wycieki haseł to kwestia czasu. Problem w tym, że większość baz nadal trzyma je tak, jakby tego czasu miało nie być."
 ---
