@@ -107,6 +107,9 @@
   function revealFocus(event) {
     var target = event.target;
     if (banner.hidden || banner.contains(target) || !target.getBoundingClientRect) return;
+    /* Keyboard focus only: scrolling on mouse/touch focus moves the link away
+       between mousedown and mouseup, so the click is lost (two clicks needed). */
+    try { if (!target.matches(':focus-visible')) return; } catch (_) { return; }
     window.requestAnimationFrame(function () {
       var overlap = target.getBoundingClientRect().bottom - banner.getBoundingClientRect().top + 8;
       if (overlap > 0) window.scrollBy({ top: overlap, behavior: 'instant' });
