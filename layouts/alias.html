@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pl">
+<html lang="{{ site.Language.Lang }}">
 <head>
   <meta charset="utf-8">
-  <title>Przekierowanie · {{ site.Title }}</title>
+  <title>{{ if eq site.Language.Lang "en" }}Redirect{{ else }}Przekierowanie{{ end }} · {{ site.Title }}</title>
   {{ if not (partial "seo/production.html" .) }}<meta name="robots" content="noindex, follow">{{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
 </head>
-<body><main><p>Adres strony się zmienił. <a href="{{ .Permalink }}">Przejdź do strony docelowej</a>.</p></main></body>
+<body><main><p>{{ if eq site.Language.Lang "en" }}This page has moved. <a href="{{ .Permalink }}">Continue to the new page</a>.{{ else }}Adres strony się zmienił. <a href="{{ .Permalink }}">Przejdź do strony docelowej</a>.{{ end }}</p></main></body>
 </html>

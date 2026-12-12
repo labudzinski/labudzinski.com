@@ -1,29 +1,29 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="footer-path">
-      <a href="/" aria-label="Strona główna"><strong>DL</strong></a>
+      <a href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "home" }}"><strong>DL</strong></a>
       {{ range partial "seo/crumbs.html" . }}
         <span aria-hidden="true">›</span>
         {{ if eq .url ($.Scratch.Get "canonical") }}<span>{{ .name }}</span>{{ else }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
       {{ end }}
     </div>
-    <nav class="footer-grid" aria-label="Stopka">
-      {{ range $i, $entry := hugo.Data.nav.entries }}
+    <nav class="footer-grid" aria-label="{{ i18n "footer" }}">
+      {{ range $i, $entry := (cond (eq site.Language.Lang "en") hugo.Data.nav_en.entries hugo.Data.nav.entries) }}
         <div>
           <a class="footer-heading" href="{{ .url | relURL }}">{{ .title }}</a>
-          <button class="footer-toggle" aria-label="Podmenu {{ .title }}" aria-expanded="false" aria-controls="footer-{{ $i }}"></button>
+          <button class="footer-toggle" aria-label="{{ i18n "submenu" }} {{ .title }}" aria-expanded="false" aria-controls="footer-{{ $i }}"></button>
           <div class="footer-links" id="footer-{{ $i }}">
             {{ if eq .url "/" }}
               <a href="/posts/">Archiwum bloga</a>
               <a href="/tags/">Wszystkie tematy</a>
               <a href="/index.xml">RSS</a>
-            {{ else if eq .url "/o-mnie/" }}
+            {{ else if in (slice "/o-mnie/" "/en/about/") .url }}
               <a href="{{ site.Params.github }}">GitHub</a>
-            {{ else if eq .url "/wspolpraca/" }}
+            {{ else if in (slice "/wspolpraca/" "/en/work-with-me/") .url }}
               <a href="{{ site.Params.linkedin }}">LinkedIn</a>
             {{ else }}
               {{ $links := partial "nav_links.html" . }}
-              {{ if eq .url "/uslugi/" }}{{ $links = first 4 $links }}{{ end }}
+              {{ if in (slice "/uslugi/" "/en/services/") .url }}{{ $links = first 4 $links }}{{ end }}
               {{ range $links }}
                 {{ if not (or (eq .url $entry.url) (in .url "#")) }}
                   <a href="{{ .url | relURL }}">{{ .title }}</a>
@@ -35,18 +35,18 @@
       {{ end }}
     </nav>
     <div class="site-footer__top">
-      <p class="site-footer__copy">&copy; {{ .Site.Params.copyright_start | default 2019 }}–{{ now.Year }} {{ .Site.Params.author | default .Site.Title }}. Wszelkie prawa zastrzeżone.</p>
-      <div class="theme-switcher" role="group" aria-label="Motyw strony">
-        <button type="button" data-theme-choice="light" aria-pressed="false">Jasny</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Ciemny</button>
+      <p class="site-footer__copy">&copy; {{ .Site.Params.copyright_start | default 2019 }}–{{ now.Year }} {{ .Site.Params.author | default .Site.Title }}. {{ i18n "copyright" }}</p>
+      <div class="theme-switcher" role="group" aria-label="{{ i18n "theme" }}">
+        <button type="button" data-theme-choice="light" aria-pressed="false">{{ i18n "light" }}</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">{{ i18n "dark" }}</button>
         <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
       </div>
     </div>
-    <nav class="site-footer__links" aria-label="Prywatność i bezpieczeństwo">
-      <a href="{{ "public-key.asc" | relURL }}">Klucz PGP</a>
-      <a href="{{ "/prywatnosc/" | relURL }}">Prywatność i cookies</a>
-      <button type="button" class="text-button" data-cookie-settings hidden>Ustawienia cookies</button>
+    <nav class="site-footer__links" aria-label="{{ i18n "privacySecurity" }}">
+      <a href="{{ "public-key.asc" | relURL }}">{{ i18n "key" }}</a>
+      <a href="{{ (site.GetPage "/prywatnosc").RelPermalink }}">{{ i18n "cookies" }}</a>
+      <button type="button" class="text-button" data-cookie-settings hidden>{{ i18n "settings" }}</button>
     </nav>
-    <p class="site-footer__legal">Treści chronione prawem autorskim. Szkolenie modeli AI, ekstrakcja datasetów, embeddingi i TDM wymagają pisemnej zgody autora. <a href="{{ "ai-policy.txt" | relURL }}">Polityka AI</a> · <a href="{{ "tdm-policy.json" | relURL }}">TDMRep</a>.</p>
+    <p class="site-footer__legal">{{ i18n "rights" }} <a href="{{ "ai-policy.txt" | relURL }}">{{ i18n "policy" }}</a> · <a href="{{ "tdm-policy.json" | relURL }}">TDMRep</a>.</p>
   </div>
 </footer>

@@ -1,0 +1,13 @@
+areas = ["Business systems architecture", "High availability (HA)", "Distributed systems and integration", "Databases and performance", "DevOps and infrastructure", "Identity and access management", "AI and process automation"]
+
+[[links]]
+title = "LinkedIn"
+description = "Get in touch"
+mark = "in"
+url = "https://www.linkedin.com/in/dominik-l/"
+
+[[links]]
+title = "GitHub"
+description = "Public repositories"
+mark = "GH"
+url = "https://github.com/labudzinski"

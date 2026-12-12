@@ -1,13 +1,13 @@
-<nav class="site-nav" id="site-navigation" aria-label="Główne menu">
+<nav class="site-nav" id="site-navigation" aria-label="{{ i18n "mainMenu" }}">
   <ul class="site-nav__list">
-    {{ range $i, $entry := where hugo.Data.nav.entries "footer_only" "ne" true }}
+    {{ range $i, $entry := where (cond (eq site.Language.Lang "en") hugo.Data.nav_en.entries hugo.Data.nav.entries) "footer_only" "ne" true }}
       {{ $active := hasPrefix $.RelPermalink .url }}
       {{ if eq .url "/" }}{{ $active = or $.IsHome (in (slice "posts" "tags") $.Section) }}{{ end }}
       <li class="site-nav__item">
         <a class="site-nav__link{{ if $active }} site-nav__link--active{{ end }}" href="{{ .url | relURL }}" {{ if eq $.RelPermalink .url }}aria-current="page"{{ end }}>{{ .title }}</a>
-        <button class="nav-expand" aria-label="Rozwiń dział {{ .title }}" aria-expanded="false" aria-controls="panel-{{ $i }}"></button>
+        <button class="nav-expand" aria-label="{{ i18n "expand" }} {{ .title }}" aria-expanded="false" aria-controls="panel-{{ $i }}"></button>
         <div class="nav-panel" id="panel-{{ $i }}" hidden>
-          <button class="nav-back">Menu główne</button>
+          <button class="nav-back">{{ i18n "menuBack" }}</button>
           <div class="nav-panel__inner">
             <div class="nav-primary">
               <p>{{ .label }}</p>

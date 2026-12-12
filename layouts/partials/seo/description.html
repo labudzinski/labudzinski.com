@@ -1,6 +1,6 @@
 {{- $desc := .Site.Params.description -}}
 {{- if eq .Kind "404" -}}
-  {{- $desc = "Nie znaleziono strony. Przejdź do bloga Dominika Labudzinskiego." -}}
+  {{- $desc = (i18n "missingDesc") -}}
 {{- else if .Params.description -}}
   {{- $desc = .Params.description -}}
 {{- else if .Description -}}

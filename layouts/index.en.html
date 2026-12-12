@@ -1,0 +1,36 @@
+{{ define "main" }}
+  <div class="home-intro">
+    <header class="site-hero">
+      <p class="eyebrow">{{ site.Params.author }}</p>
+      <h1 class="site-hero__name">Software architecture, security <span class="accent-text">and code.</span></h1>
+      <p class="site-hero__lead">I’ve been building software since 2002. I design highly available systems and work with engineering teams on the code and infrastructure that keep them running.</p>
+      <div class="site-hero__actions">
+        <a class="button button--primary" href="/en/work-with-me/">Work with me {{ partial "icon.html" (dict "name" "arrow") }}</a>
+        <a class="button button--quiet" href="/en/about/">About me</a>
+      </div>
+    </header>
+    <nav class="offer-panel" aria-label="Consulting services">
+      <h2>How can I help?</h2>
+      {{ with site.GetPage "/uslugi" }}
+        {{ range .Params.areas }}
+          <a href="{{ $.Site.Home.RelPermalink }}services/#{{ .id }}">{{ .need }} {{ partial "icon.html" (dict "name" "arrow") }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  </div>
+  <section class="home-section">
+    <div class="section-heading">
+      <h2 class="section-head">Selected projects</h2>
+      <a class="text-link" href="/en/projects/">All projects {{ partial "icon.html" (dict "name" "arrow") }}</a>
+    </div>
+    {{ partial "home_projects.html" . }}
+  </section>
+  <section class="offer-contact collaboration-card home-services">
+    <div>
+      <p class="eyebrow">Technical consulting</p>
+      <h2>Taking over an existing system?</h2>
+      <p>I can review critical code, trace database bottlenecks and plan upgrades with the team that will maintain the software.</p>
+    </div>
+    <a class="button button--primary" href="/en/services/">Explore services {{ partial "icon.html" (dict "name" "arrow") }}</a>
+  </section>
+{{ end }}

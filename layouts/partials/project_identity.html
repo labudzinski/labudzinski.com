@@ -3,4 +3,4 @@
 {{- else if .Params.go_module -}}{{- $kind = "Biblioteka Go" -}}{{- $icon = "layers" -}}
 {{- else if .Params.composer -}}{{- $kind = "Biblioteka PHP" -}}{{- $icon = "code" -}}
 {{- else if .IsSection -}}{{- $kind = "Aplikacja" -}}{{- $icon = "mobile" -}}{{- end -}}
-{{- return (dict "kind" $kind "icon" $icon) -}}
+{{- return (dict "kind" (i18n $kind) "icon" $icon) -}}

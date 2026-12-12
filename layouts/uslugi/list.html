@@ -3,13 +3,13 @@
   <div class="offer">
     <header class="offer-hero">
       <div>
-        <p class="eyebrow">Dominik Labudzinski · Usługi</p>
+        <p class="eyebrow">Dominik Labudzinski · {{ i18n "services" }}</p>
         <h1>{{ .Title }}</h1>
         <p class="offer-lead">{{ .Params.intro }}</p>
-        <a class="button button--primary" href="/wspolpraca/">Porozmawiajmy o projekcie {{ partial "icon.html" (dict "name" "arrow") }}</a>
+        <a class="button button--primary" href="{{ (site.GetPage "/wspolpraca").RelPermalink }}">{{ i18n "projectTalk" }} {{ partial "icon.html" (dict "name" "arrow") }}</a>
       </div>
-      <nav class="offer-panel" aria-label="Wybierz obszar współpracy">
-        <h2>W czym mogę Ci pomóc?</h2>
+      <nav class="offer-panel" aria-label="{{ i18n "serviceArea" }}">
+        <h2>{{ i18n "howHelp" }}</h2>
         {{ range .Params.areas }}
           <a href="#{{ .id }}">{{ .need }} {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
         {{ end }}

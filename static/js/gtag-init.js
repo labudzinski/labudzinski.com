@@ -119,7 +119,11 @@
   function showBanner(choice, focus) {
     banner.hidden = false;
     closeButton.hidden = !choice;
-    status.textContent = choice ? 'Aktualny wybór: analityka ' + (choice === 'granted' ? 'włączona.' : 'wyłączona.') : '';
+    if (document.documentElement && document.documentElement.lang === 'en') {
+      status.textContent = choice ? 'Analytics are ' + (choice === 'granted' ? 'enabled.' : 'disabled.') : '';
+    } else {
+      status.textContent = choice ? 'Aktualny wybór: analityka ' + (choice === 'granted' ? 'włączona.' : 'wyłączona.') : '';
+    }
     reserveBannerSpace();
     if (focus) banner.querySelector('[data-cookie-choice="denied"]').focus();
   }

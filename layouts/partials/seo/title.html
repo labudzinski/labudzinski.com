@@ -8,9 +8,9 @@
 {{- else if eq .Kind "taxonomy" -}}
   {{- $title = "Tematy bloga" -}}
 {{- else if eq .Kind "404" -}}
-  {{- $title = "404 — Nie znaleziono strony" -}}
+  {{- $title = (i18n "missingTitle") -}}
 {{- else -}}
-  {{- $title = .Title -}}
+  {{- $title = .Params.seo_title | default .Title -}}
 {{- end -}}
 {{- if .IsHome -}}
   {{- .Scratch.Set "seoTitle" $title -}}

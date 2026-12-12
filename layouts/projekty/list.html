@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="page-section" aria-labelledby="section-projekty">
-  <header class="collection-heading"><p class="eyebrow">Od pomysłu do działającego systemu</p><h1 class="page-title" id="section-projekty">Projekty</h1><p>Narzędzia, biblioteki i aplikacje, które buduję. Każdy projekt rozwiązuje konkretny problem.</p></header>
+  <header class="collection-heading"><p class="eyebrow">{{ i18n "projectLead" }}</p><h1 class="page-title" id="section-projekty">{{ i18n "projects" }}</h1><p>{{ i18n "projectDesc" }}</p></header>
   {{ partial "project_list.html" (dict "pages" .Pages) }}
 </section>
 {{ partial "page_footer.html" . }}

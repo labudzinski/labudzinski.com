@@ -9,7 +9,7 @@
     </header>
 
     {{- if .Params.toc -}}
-      <aside class="toc" aria-label="Spis treści">{{ .TableOfContents }}</aside>
+      <aside class="toc" aria-label="{{ i18n "contents" }}">{{ .TableOfContents }}</aside>
     {{- end -}}
 
     <div class="detail-body"><div class="article__body content">{{ .Content }}</div></div>

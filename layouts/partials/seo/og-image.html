@@ -4,12 +4,12 @@
 {{- if not $image -}}
   {{- $image = .Site.Params.og_image -}}
   {{- $alt = .Site.Title -}}
-  {{- if and (partial "seo/indexable.html" .) (not .IsHome) -}}
+  {{- if and (partial "seo/indexable.html" .) (or (not .IsHome) (eq .Lang "en")) -}}
     {{- $headline := strings.TrimSuffix (printf " :: %s" site.Title) (.Scratch.Get "seoTitle") -}}
     {{- $canvas := ((resources.Get "images/og-default.png").Crop "4x4 TopLeft").Resize "1200x630" -}}
     {{- $brand := images.Text site.Title (dict "color" "#ffa55d" "size" 38 "x" 72 "y" 60) -}}
     {{- $text := images.Text $headline (dict "color" "#f4f2ee" "size" 52 "x" 72 "y" 172 "linespacing" 12) -}}
-    {{- $domain := images.Text "labudzinski.com" (dict "color" "#c6c2bc" "size" 30 "x" 72 "y" 530) -}}
+    {{- $domain := images.Text (cond (eq .Lang "en") "labudzinski.com/en" "labudzinski.com") (dict "color" "#c6c2bc" "size" 30 "x" 72 "y" 530) -}}
     {{- $card := $canvas.Filter $brand $text $domain -}}
     {{- $image = $card.RelPermalink -}}
     {{- $alt = $headline -}}

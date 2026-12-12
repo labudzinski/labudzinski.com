@@ -23,8 +23,8 @@
         <p class="article__summary">{{ . }}</p>
       {{- end -}}
       {{ partial "project_license.html" . }}
-      {{- with .Params.tags -}}
-        {{ partial "tag_labels.html" (dict "tags" . "label" "Technologie") }}
+      {{- with (.Params.tags | default .Params.technologies) -}}
+        {{ partial "tag_labels.html" (dict "tags" . "label" (i18n "tech")) }}
       {{- end -}}
       {{- if or .Params.homepage .Params.docs_url $platforms .RegularPages -}}
       <ul class="article__links project-page__resources">
@@ -32,10 +32,10 @@
           <li>{{ partial "platform_badge.html" (dict "platform" .platform "url" .url "title" $.Title) }}</li>
         {{- end -}}
         {{- with .Params.homepage -}}
-          <li><a class="button button--primary" href="{{ . }}" rel="noopener noreferrer" target="_blank">Otwórz portal {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> (nowa karta)</span></a></li>
+          <li><a class="button button--primary" href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ i18n "openPortal" }} {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a></li>
         {{- end -}}
         {{- with .Params.docs_url -}}
-          <li><a class="button button--secondary" href="{{ . }}" rel="noopener noreferrer" target="_blank">Dokumentacja {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> (nowa karta)</span></a></li>
+          <li><a class="button button--secondary" href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ i18n "docs" }} {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a></li>
         {{- end -}}
         {{- range .RegularPages -}}
           <li><a class="button button--secondary" href="{{ .RelPermalink }}">{{ .LinkTitle }} {{ partial "icon.html" (dict "name" "arrow") }}</a></li>
@@ -43,22 +43,22 @@
       </ul>
       {{- end -}}
       {{- with .Params.composer -}}
-        <div class="project-install"><p>Instalacja przez Composer</p><pre role="region" tabindex="0" aria-label="Polecenie instalacji"><code>composer require {{ . }}</code></pre></div>
+        <div class="project-install"><p>{{ i18n "composer" }}</p><pre role="region" tabindex="0" aria-label="{{ i18n "install" }}"><code>composer require {{ . }}</code></pre></div>
       {{- end -}}
       {{- with .Params.go_module -}}
-        <div class="project-install"><p>Dodaj do projektu Go</p><pre role="region" tabindex="0" aria-label="Polecenie instalacji"><code>go get {{ . }}</code></pre></div>
+        <div class="project-install"><p>{{ i18n "addGo" }}</p><pre role="region" tabindex="0" aria-label="{{ i18n "install" }}"><code>go get {{ . }}</code></pre></div>
       {{- end -}}
     </header>
 
     {{- if .Params.toc -}}
-      <aside class="toc" aria-label="Spis treści">{{ .TableOfContents }}</aside>
+      <aside class="toc" aria-label="{{ i18n "contents" }}">{{ .TableOfContents }}</aside>
     {{- end -}}
 
     <div class="detail-body"><div class="article__body content" itemprop="description">{{ .Content }}</div></div>
 
     {{ partial "related.html" . }}
     <footer class="article__footer">
-      {{ partial "back_link.html" (dict "href" "/projekty/" "label" "← projekty") }}
+      {{ partial "back_link.html" (dict "href" (site.GetPage "/projekty").RelPermalink "label" (i18n "backProjects")) }}
     </footer>
   </article>
 {{ end }}

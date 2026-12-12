@@ -1,0 +1,27 @@
+[[entries]]
+title = "About"
+url = "/en/about/"
+label = "Dominik Labudzinski"
+links = [["About me", "/en/about/"], ["Selected projects", "/en/projects/"]]
+extra = "Profiles"
+
+[[entries]]
+title = "Services"
+url = "/en/services/"
+section = "/uslugi"
+label = "Consulting"
+links = [["All services", "/en/services/"], ["Work with me", "/en/work-with-me/"]]
+extra = "Areas of expertise"
+
+[[entries]]
+title = "Projects"
+url = "/en/projects/"
+section = "/projekty"
+label = "Explore"
+links = [["All projects", "/en/projects/"], ["GitHub", "github"]]
+extra = "Libraries and applications"
+
+[[entries]]
+title = "Work with me"
+url = "/en/work-with-me/"
+footer_only = true

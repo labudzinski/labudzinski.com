@@ -16,13 +16,18 @@ locale = 'pl-PL'
 weight = 1
 title = 'Dominik Labudzinski'
 
-# Prepared for future multilingual expansion (disabled until content exists).
 [languages.en]
 label = 'English'
 locale = 'en-US'
 weight = 2
 title = 'Dominik Labudzinski'
-disabled = true
+[languages.en.outputs]
+  home = ['HTML']
+[languages.en.params]
+  home_title = 'Dominik Labudzinski — Software Architecture, Security and DevOps'
+  description = 'Software architecture, application development, security and technical consulting by Dominik Labudzinski.'
+  back_home_text = '← Home'
+  [languages.en.taxonomies]
 
 [services]
   [services.googleAnalytics]

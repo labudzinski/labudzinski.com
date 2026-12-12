@@ -11,7 +11,7 @@
 <meta property="og:url" content="{{ $ctx.Scratch.Get "canonical" }}">
 <meta property="og:type" content="{{ $ogType }}">
 <meta property="og:site_name" content="{{ $ctx.Site.Title }}">
-<meta property="og:locale" content="pl_PL">
+<meta property="og:locale" content="{{ replace $ctx.Language.Locale "-" "_" }}">
 {{- with $desc -}}
 <meta property="og:description" content="{{ . }}">
 {{- end -}}

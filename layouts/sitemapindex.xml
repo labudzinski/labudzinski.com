@@ -1,0 +1,5 @@
+{{- $pages := slice -}}
+{{- range hugo.Sites -}}
+  {{- $pages = $pages | append .Pages -}}
+{{- end -}}
+{{ partial "sitemap_urls.xml" $pages }}

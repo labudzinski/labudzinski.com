@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  var english = root.lang === 'en';
   var media = window.matchMedia('(prefers-color-scheme: dark)');
   var buttons = document.querySelectorAll('[data-theme-choice]');
 
@@ -57,7 +58,7 @@
     function closePanel() {
       clearTimeout(hoverTimer);
       if (!active) return;
-      if (active === search) search.setAttribute('aria-label', 'Szukaj w serwisie');
+      if (active === search) search.setAttribute('aria-label', (english ? 'Search this site' : 'Szukaj w serwisie'));
       panel(active).hidden = true;
       active.setAttribute('aria-expanded', 'false');
       active = null;
@@ -66,7 +67,7 @@
       closePanel();
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+      toggle.setAttribute('aria-label', english ? (open ? 'Close menu' : 'Open menu') : (open ? 'Zamknij menu' : 'Otwórz menu'));
     }
     function closeMenu() { setMenu(false); }
     function openPanel(button) {
@@ -76,7 +77,7 @@
       panel(button).hidden = false;
       button.setAttribute('aria-expanded', 'true');
       if (button === search) {
-        search.setAttribute('aria-label', 'Zamknij wyszukiwarkę');
+        search.setAttribute('aria-label', (english ? 'Close search' : 'Zamknij wyszukiwarkę'));
         input.focus();
       }
       else if (mobile.matches) panel(button).querySelector('.nav-back').focus();
@@ -156,7 +157,7 @@
       var query = normalize(input.value.trim());
       if (!query) {
         results.replaceChildren(...shortcuts);
-        statusText.textContent = 'Szybkie linki';
+        statusText.textContent = (english ? 'Quick links' : 'Szybkie linki');
         return;
       }
       try {
@@ -171,7 +172,7 @@
           var text = normalize(item.title + ' ' + (item.terms || ''));
           return words.every(function (word) { return text.includes(word); });
         });
-        statusText.textContent = matches.length ? 'Liczba wyników: ' + matches.length : 'Brak wyników. Spróbuj innego hasła.';
+        statusText.textContent = matches.length ? (english ? 'Results: ' : 'Liczba wyników: ') + matches.length : (english ? 'No results. Try a different search.' : 'Brak wyników. Spróbuj innego hasła.');
         results.replaceChildren();
         matches.forEach(function (item) {
           var link = document.createElement('a');
@@ -181,7 +182,7 @@
         });
       } catch (_) {
         indexPromise = null;
-        statusText.textContent = 'Wyszukiwarka jest chwilowo niedostępna.';
+        statusText.textContent = (english ? 'Search is temporarily unavailable.' : 'Wyszukiwarka jest chwilowo niedostępna.');
         results.replaceChildren(...shortcuts);
       }
     });

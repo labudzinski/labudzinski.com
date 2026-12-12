@@ -1,4 +1,4 @@
-{{- $href := "/" -}}
+{{- $href := site.Home.RelPermalink -}}
 {{- $label := "← blog" -}}
 {{- if .Site -}}
   {{- $label = .Site.Params.back_home_text | default "← blog" -}}

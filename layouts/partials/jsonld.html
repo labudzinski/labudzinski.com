@@ -7,7 +7,7 @@
     "@type" "Person"
     "@id" (printf "%s#person" .Site.BaseURL)
     "name" $author
-    "url" (absURL "o-mnie/")
+    "url" (site.GetPage "/o-mnie").Permalink
     "jobTitle" (.Site.Params.job_title | default "Software Engineer")
     "description" (.Site.Params.bio | default .Site.Params.description)
 -}}
@@ -33,9 +33,9 @@
 
 {{- $url := .Scratch.Get "canonical" -}}
 {{- $pageType := "WebPage" -}}
-{{- if or .IsHome (in (slice "/posts/" "/projekty/" "/sklep/" "/uslugi/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
+{{- if or .IsHome (in (slice "/posts/" "/projekty/" "/en/projects/" "/en/services/" "/uslugi/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
   {{- $pageType = "CollectionPage" -}}
-{{- else if eq .RelPermalink "/o-mnie/" -}}
+{{- else if in (slice "/o-mnie/" "/en/about/") .RelPermalink -}}
   {{- $pageType = "ProfilePage" -}}
 {{- end -}}
 {{- $page := dict

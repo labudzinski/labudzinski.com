@@ -1,12 +1,15 @@
 <header class="masthead">
   <div class="masthead__inner">
-    <a class="site-brand" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} — strona główna">
+    <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ .Site.Title }} — {{ i18n "homeLabel" }}">
       <span class="site-brand__mark" aria-hidden="true">DL</span>
       <span>{{ .Site.Title }}</span>
     </a>
     {{ partial "site_nav.html" . }}
-    {{ partialCached "nav_search.html" . }}
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Otwórz menu">
+    {{ if ne .Kind "404" }}{{ range .Translations }}
+      <a class="language-switch" href="{{ .RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" aria-label="{{ .Language.Label }}">{{ upper .Lang }}</a>
+    {{ end }}{{ end }}
+    {{ partialCached "nav_search.html" . .Lang }}
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="{{ i18n "openMenu" }}">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
     </button>
   </div>

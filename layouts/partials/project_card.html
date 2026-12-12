@@ -6,13 +6,13 @@
   <h2 class="project-card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
   <p class="project-card__desc">{{ $page.Params.description | default ($page.Summary | plainify) }}</p>
   {{ partial "project_license.html" $page }}
-  {{ with $page.Params.tags }}{{ partial "tag_labels.html" (dict "tags" . "label" "Technologie") }}{{ end }}
+  {{ with ($page.Params.tags | default $page.Params.technologies) }}{{ partial "tag_labels.html" (dict "tags" . "label" (i18n "tech")) }}{{ end }}
   <div class="project-card__cta">
-    <a class="project-card__details" href="{{ $page.RelPermalink }}" aria-label="Poznaj projekt {{ $page.Title }}">Poznaj projekt {{ partial "icon.html" (dict "name" "arrow") }}</a>
+    <a class="project-card__details" href="{{ $page.RelPermalink }}" aria-label="{{ i18n "details" }} {{ $page.Title }}">{{ i18n "details" }} {{ partial "icon.html" (dict "name" "arrow") }}</a>
     <div class="project-card__resources">
       {{ range $platforms }}{{ partial "platform_badge.html" (dict "platform" .platform "url" .url "title" $page.Title) }}{{ end }}
-      {{ with $page.Params.homepage }}<a href="{{ . }}" rel="noopener noreferrer" target="_blank">Portal {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> (nowa karta)</span></a>{{ end }}
-      {{ with $page.Params.docs_url }}<a href="{{ . }}" rel="noopener noreferrer" target="_blank">Dokumentacja {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> (nowa karta)</span></a>{{ end }}
+      {{ with $page.Params.homepage }}<a href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ i18n "Portal" }} {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a>{{ end }}
+      {{ with $page.Params.docs_url }}<a href="{{ . }}" rel="noopener noreferrer" target="_blank">{{ i18n "docs" }} {{ partial "icon.html" (dict "name" "external") }}<span class="visually-hidden"> {{ i18n "newTab" }}</span></a>{{ end }}
     </div>
   </div>
 </li>

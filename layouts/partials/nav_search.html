@@ -5,18 +5,24 @@
     {{- $items = $items | append (dict "title" $title "url" .RelPermalink "terms" (delimit (.Params.tags | default slice) " ")) -}}
   {{- end -}}
 {{- end -}}
-{{- $index := resources.FromString "search.json" ($items | jsonify) | fingerprint -}}
-<button class="nav-search" aria-label="Szukaj w serwisie" aria-expanded="false" aria-controls="search-panel">
+{{- $index := resources.FromString (printf "search-%s.json" site.Language.Lang) ($items | jsonify) | fingerprint -}}
+<button class="nav-search" aria-label="{{ i18n "search" }}" aria-expanded="false" aria-controls="search-panel">
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
 </button>
 <div class="nav-panel" id="search-panel" role="search" hidden>
   <div class="nav-panel__inner">
-    <input type="search" aria-label="Szukaj w serwisie" placeholder="Szukaj w serwisie" autocomplete="off" data-index="{{ $index.RelPermalink }}">
-    <p role="status">Szybkie linki</p>
+    <input type="search" aria-label="{{ i18n "search" }}" placeholder="{{ i18n "search" }}" autocomplete="off" data-index="{{ $index.RelPermalink }}">
+    <p role="status">{{ i18n "shortcuts" }}</p>
     <div class="search-results">
+      {{ if eq .Lang "en" }}
+      <a href="/en/services/">Services</a>
+      <a href="/en/projects/">Projects</a>
+      <a href="/en/work-with-me/">Work with me</a>
+      {{ else }}
       <a href="/posts/">Archiwum bloga</a>
-      <a href="/uslugi/">Usługi</a>
-      <a href="/projekty/">Projekty</a>
+      <a href="/uslugi/">{{ i18n "services" }}</a>
+      <a href="/projekty/">{{ i18n "projects" }}</a>
+      {{ end }}
     </div>
   </div>
 </div>

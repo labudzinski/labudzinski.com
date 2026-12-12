@@ -11,16 +11,7 @@
       <h2 class="section-head" id="home-projects">Wybrane projekty</h2>
       <a class="text-link" href="/projekty/">Wszystkie projekty {{ partial "icon.html" (dict "name" "arrow") }}</a>
     </div>
-    <ul class="home-projects">
-      {{ range .Params.highlights }}
-        {{ $project := site.GetPage (printf "/projekty/%s" .project) }}
-        <li class="project-card">
-          {{ partial "project_brand.html" (dict "page" $project) }}
-          <h3 class="project-card__title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }} {{ partial "icon.html" (dict "name" "arrow") }}</a></h3>
-          <p class="project-card__desc">{{ .text }}</p>
-        </li>
-      {{ end }}
-    </ul>
+    {{ partial "home_projects.html" . }}
   </section>
   <div class="home-section home-reading">
     <section id="wpisy" aria-labelledby="home-blog">

@@ -18,6 +18,8 @@ from urllib.error import HTTPError
 BASE = "https://labudzinski.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 REQUIRED = {"/", "/posts/", "/o-mnie/", "/uslugi/", "/wspolpraca/", "/projekty/", "/prywatnosc/"}
+REQUIRED.update({"/en/", "/en/about/", "/en/services/", "/en/work-with-me/", "/en/projects/",
+                 "/en/privacy/", "/en/projects/lemricfit/privacy/"})
 BLOCK = re.compile(r"\b(noindex|nofollow|none|noarchive|nosnippet)\b", re.I)
 
 
@@ -33,6 +35,7 @@ class Page(HTMLParser):
         self.text = {"title": [], "h1": [], "h2": [], "schema": []}
         self.active = self.lang = self.refresh = ""
         self.offer_links = set()
+        self.alternates = {}
         self.feed(html)
         self.close()
 
@@ -49,6 +52,9 @@ class Page(HTMLParser):
                 self.refresh = a["content"]
         if tag == "link" and a.get("rel") == "canonical":
             self.canon.append(a["href"])
+        if tag == "link" and a.get("rel") == "alternate" and "hreflang" in a:
+            check(a["hreflang"] not in self.alternates, a)
+            self.alternates[a["hreflang"]] = a["href"]
         if tag in ("title", "h1", "h2") or (tag == "script" and a.get("type") == "application/ld+json"):
             self.active = "schema" if tag == "script" else tag
             self.text[self.active].append("")
@@ -101,8 +107,10 @@ def robots(data):
 
 def validate(page, path, titles, descriptions):
     url = BASE + path
-    check(page.lang == "pl" and page.canon == [url] and not page.refresh, path, page.canon)
-    check(page.one("og:url") == url and page.one("og:locale") == "pl_PL", path)
+    english = path.startswith("/en/")
+    home = "/en/" if english else "/"
+    check(page.lang == ("en" if english else "pl") and page.canon == [url] and not page.refresh, path, page.canon)
+    check(page.one("og:url") == url and page.one("og:locale") == ("en_US" if english else "pl_PL"), path)
     for bot in ("robots", "googlebot", "bingbot"):
         check(not BLOCK.search(" ".join(page.meta.get(bot, []))), path, bot)
     check("max-image-preview:large" in page.one("robots"), path)
@@ -121,12 +129,12 @@ def validate(page, path, titles, descriptions):
     graph = {node["@type"]: node for node in schema["@graph"]}
     check(schema["@context"] == "https://schema.org" and graph["WebSite"]["url"] == BASE + "/", path)
     person = graph["Person"]
-    check(person["url"] == BASE + "/o-mnie/" and person["name"] == page.one("author"), path)
+    check(person["url"] == BASE + ("/en/about/" if english else "/o-mnie/") and person["name"] == page.one("author"), path)
     check(any(n["@type"].endswith("Page") and n["url"] == url for n in graph.values()), path)
-    if path == "/uslugi/":
+    if path in ("/uslugi/", "/en/services/"):
         check("CollectionPage" in graph and len(page.offer_links) >= 8, path, "missing offers")
         check(("a", "mailto:wspolpraca@lemric.com") in page.refs, path, "missing business contact")
-    elif path.startswith("/uslugi/"):
+    elif path.startswith(("/uslugi/", "/en/services/")):
         service = graph["Service"]
         check(service["provider"]["@id"] == person["@id"], path)
         check(service["mainEntityOfPage"]["@id"] == service["url"] == url, path)
@@ -134,11 +142,11 @@ def validate(page, path, titles, descriptions):
         check(graph["WebPage"]["mainEntity"]["@id"] == service["@id"], path)
         check(any(unquote(ref) == "mailto:wspolpraca@lemric.com?subject=" + service["name"]
                   for tag, ref in page.refs if tag == "a"), path, "missing service contact")
-    if path == "/o-mnie/":
+    if path in ("/o-mnie/", "/en/about/"):
         check(graph["ProfilePage"]["mainEntity"]["@id"] == person["@id"], path)
-    if path != "/":
+    if path != home:
         crumbs = graph["BreadcrumbList"]["itemListElement"]
-        check(crumbs[0]["item"] == BASE + "/" and crumbs[-1]["item"] == url, path)
+        check(crumbs[0]["item"] == BASE + home and crumbs[-1]["item"] == url, path)
         for i, crumb in enumerate(crumbs, 1):
             check(crumb["position"] == i and crumb["name"], path)
             page.refs.append(("crumb", crumb["item"]))
@@ -170,6 +178,8 @@ def audit(origin, root=None):
     pages, links, assets, titles, descriptions = {}, {}, set(), set(), set()
     routes = set(urls)
     if root:
+        for name in ("posts", "tags", "blog", "index.xml"):
+            check(not (root / "en" / name).exists(), "unexpected English blog output", name)
         routes.update("/" + quote(unicodedata.normalize("NFC", str(f.relative_to(root)).removesuffix("index.html")))
                       for f in root.rglob("*.html"))
     for path in sorted(routes):
@@ -179,22 +189,41 @@ def audit(origin, root=None):
             check(page.canon and page.canon[0].startswith(BASE + "/"), path)
             check(path not in urls and len(page.canon) == 1 and page.refresh.endswith(page.canon[0]), path)
             continue
-        if path.startswith("/tags/") or path == "/404.html":
+        if path.startswith("/tags/") or path in ("/404.html", "/en/404.html"):
             check("noindex" in page.one("robots") and path not in urls, path)
         else:
             check(path in urls, "missing from sitemap", path)
             validate(page, path, titles, descriptions)
         links[path] = set()
-    search_index = pages["/"].search_index
-    check(re.fullmatch(r"/search\.[a-f0-9]+\.json", search_index), search_index)
-    items = json.loads(fetch(origin, search_index, {"application/json"}))
-    for item in items:
-        target = urlsplit(item["url"])
-        check(item["title"] and not target.netloc and target.path in urls, "search result", item)
-        check(not target.fragment or unquote(target.fragment) in pages[target.path].ids, "search fragment", item)
-    offers = pages["/uslugi/"].offer_links
-    check(offers == {p for p in urls if re.fullmatch(r"/uslugi/[^/]+/", p)}, "service URLs")
-    check(articles | offers <= {item["url"] for item in items}, "incomplete search index")
+    for lang, home, services in (("pl", "/", "/uslugi/"), ("en", "/en/", "/en/services/")):
+        search_index = pages[home].search_index
+        check(re.fullmatch(rf"/search-{lang}\.[a-f0-9]+\.json", search_index), search_index)
+        items = json.loads(fetch(origin, search_index, {"application/json"}))
+        for item in items:
+            target = urlsplit(item["url"])
+            check(item["title"] and not target.netloc and target.path in urls, "search result", item)
+            check(target.path.startswith("/en/") == (lang == "en"), "search language", item)
+            check(not target.fragment or unquote(target.fragment) in pages[target.path].ids, "search fragment", item)
+        offers = pages[services].offer_links
+        check(offers == {p for p in urls if re.fullmatch(services + r"[^/]+/", p)}, "service URLs", lang)
+        expected = articles | offers if lang == "pl" else {p for p in urls if p.startswith(home) and p != home}
+        check(expected <= {item["url"] for item in items}, "incomplete search index", lang)
+    for path in urls:
+        page = pages[path]
+        home = "/en/" if page.lang == "en" else "/"
+        check(page.search_index == pages[home].search_index, "wrong search index", path)
+        if path.startswith("/posts/"):
+            check(not page.alternates, "unexpected blog translation", path)
+            continue
+        locale = "en-US" if page.lang == "en" else "pl-PL"
+        check(set(page.alternates) == {"en-US", "pl-PL"} and page.alternates[locale] == BASE + path,
+              "hreflang", path, page.alternates)
+        other = urlsplit(page.alternates["pl-PL" if page.lang == "en" else "en-US"]).path
+        check(other in urls and pages[other].lang != page.lang and pages[other].alternates == page.alternates
+              and ("a", other) in page.refs, "translation switch", path, other)
+        if page.lang == "en":
+            check(all(urlsplit(ref).path != "/index.xml" for _, ref in page.refs), "Polish feed", path)
+            check(not path.startswith(("/en/posts/", "/en/tags/", "/en/blog/")), path)
     for path, page in pages.items():
         for tag, ref in page.refs:
             u = urlsplit(urljoin(BASE + path, ref))
@@ -206,6 +235,8 @@ def audit(origin, root=None):
                 check(not pages[dest].refresh, "link to alias", path, ref)
                 check(not u.fragment or unquote(u.fragment) in pages[dest].ids, "fragment", path, ref)
                 if tag == "a" and path in links:
+                    if path.startswith("/en/") and not dest.startswith("/en/"):
+                        check(page.alternates.get("pl-PL") == BASE + dest, "unexpected Polish link", path, ref)
                     links[path].add(dest)
             else:
                 assets.add(dest)
@@ -227,7 +258,7 @@ def audit(origin, root=None):
         path = pending.pop()
         reached.add(path)
         pending.update(links[path] - reached)
-    check(links.keys() - reached <= {"/404.html"}, "orphan pages", links.keys() - reached)
+    check(links.keys() - reached <= {"/404.html", "/en/404.html"}, "orphan pages", links.keys() - reached)
     archive = {link for p, targets in links.items() if p == "/posts/" or p.startswith("/posts/page/")
                for link in targets if link in articles}
     check(archive == articles, "posts missing from archive", articles - archive)
