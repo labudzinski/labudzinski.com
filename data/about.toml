@@ -1,4 +1,4 @@
-areas = ["Architektura systemów", "Backend", "Architektura danych", "DevOps i infrastruktura", "Bezpieczeństwo"]
+areas = ["Architektura systemów biznesowych", "Systemy wysokiej dostępności (HA)", "Systemy rozproszone i integracje", "Bazy danych i wydajność", "DevOps i infrastruktura", "Zarządzanie tożsamością i dostępem", "AI i automatyzacja procesów"]
 
 [[links]]
 title = "LinkedIn"
@@ -8,6 +8,6 @@ url = "https://www.linkedin.com/in/dominik-l/"
 
 [[links]]
 title = "GitHub"
-description = "Moje repozytoria"
+description = "Publiczne repozytoria"
 mark = "GH"
 url = "https://github.com/labudzinski"
