@@ -1,19 +1,13 @@
 areas = ["Architektura systemów", "Backend", "Architektura danych", "DevOps i infrastruktura", "Bezpieczeństwo"]
 
 [[links]]
-title = "GitHub · Lemric"
-description = "Repozytoria Lemric"
-mark = "GH"
-url = "https://github.com/lemric"
+title = "LinkedIn"
+description = "Napisz do mnie"
+mark = "in"
+url = "https://www.linkedin.com/in/dominik-l/"
 
 [[links]]
-title = "GitHub · labudzinski"
+title = "GitHub"
 description = "Moje repozytoria"
 mark = "GH"
 url = "https://github.com/labudzinski"
-
-[[links]]
-title = "LinkedIn"
-description = "Profil zawodowy"
-mark = "in"
-url = "https://www.linkedin.com/in/dominik-l/"

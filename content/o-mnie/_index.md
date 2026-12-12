@@ -1,6 +1,6 @@
 +++
 title = "O mnie"
-description = "Dominik Labudzinski — inżynier oprogramowania, architekt systemów, DevOps i inżynier bezpieczeństwa."
+description = "Dominik Labudzinski, architekt systemów i inżynier oprogramowania. Projektuję systemy backendowe, rozwijam biblioteki w PHP i Go oraz prowadzę DataLeakTracker."
 tagline = "Dominik Labudzinski"
 career_start = 2002
 role = "Architekt systemów · Inżynier oprogramowania"
@@ -11,22 +11,18 @@ draft = false
 aliases = ["/about/"]
 +++
 
-## Co mnie napędza
+Programowania nauczyłem się sam. Od 2002 roku zawodowo zajmuję się tworzeniem oprogramowania. Projektuję systemy backendowe i bazy danych, piszę kod i odpowiadam za utrzymanie infrastruktury.
 
-Jestem samoukiem i pasjonatem, a czasem też trochę szaleńcem, który wolny czas poświęca na programowanie, projektowanie i tworzenie systemów oraz algorytmów. Od ponad 20 lat pracuję jako inżynier oprogramowania, specjalista DevOps, architekt systemów i inżynier ds. bezpieczeństwa.
-## Jak myślę o systemach
+Na blogu wyjaśniam między innymi, [dlaczego regularnie restartuję procesy działające w tle](/posts/dlaczego-nie-uzywam-supervisord-do-asynchronicznych-workerow/) i [jak zautomatyzowałem kopie zapasowe na macOS](/posts/moj-backup/).
 
-Interesuje mnie nie tyle sama technologia, co sposób funkcjonowania systemów jako całości, ich wydajność, prostota, skalowalność i przewidywalność. Projektuję oprogramowanie z perspektywy architektury i zachowania systemu, a nie frameworków.
-## Co robię na co dzień
+## Biblioteki i aplikacje
 
-Na co dzień tworzę i rozwijam złożone systemy backendowe, infrastrukturę oraz architektury danych, wykorzystując technologie takie jak PHP, Java, Go, Python, Swift, C#, JavaScript, SQL, a także Docker i Kubernetes. Poza pracą realizuję własne projekty i systemy, traktując programowanie jako nieustanny eksperyment inżynieryjny.
+Dla aplikacji w PHP stworzyłem [BatchRequest](/projekty/batch-request/). Biblioteka pozwala połączyć wiele wywołań API w jednym żądaniu HTTP. Każda operacja ma osobny wynik, więc klient wie, które z nich się powiodły. W [opisie wersji 3.1.2](/posts/batch-request-3-1-2/) omawiam obsługę błędów i integrację z profilerem Symfony.
 
-## Od projektu do wpisu
+W Go rozwijam [bibliotekę do obsługi zdarzeń](/projekty/eventdispatcher-go/). Z kolei [LemricFit](/projekty/lemricfit/) napisałem na własny użytek. Chciałem zapisywać treningi i trasy na telefonie bez zakładania konta i wysyłania danych do chmury.
 
-W [Batch Request](/projekty/batch-request/) łączę wiele wywołań API w jedno żądanie HTTP. W [opisie wersji 3.1.2](/posts/batch-request-3-1-2/) pokazuję, co to oznacza dla aplikacji w PHP.
+## Bezpieczeństwo i analiza wycieków
 
-W [DataLeakTracker](/projekty/dataleaktracker/) porządkuję źródła i chronologię incydentów. Na blogu opisuję też, [co wyciek u dostawcy oznacza dla jego klientów](/posts/wyciek-u-dostawcy-obowiazek-u-klienta/).
+Prowadzę [DataLeakTracker](/projekty/dataleaktracker/), publiczny rejestr incydentów związanych z ujawnieniem danych. Porównuję komunikaty organizacji z innymi dostępnymi źródłami, odtwarzam przebieg zdarzeń i zaznaczam, które informacje udało mi się potwierdzić.
 
-## Kontakt
-
-W sprawach projektów i tekstów napisz na [dominik@labudzinski.com](mailto:dominik@labudzinski.com) lub skontaktuj się ze mną przez [LinkedIn](https://www.linkedin.com/in/dominik-l/).
+Na blogu piszę też o tym, [co wyciek u dostawcy oznacza dla jego klientów](/posts/wyciek-u-dostawcy-obowiazek-u-klienta/) i [dlaczego Blue Team i atakujący grają na różnych zasadach](/posts/blue-team-nie-gra-na-tych-samych-zasadach/).
