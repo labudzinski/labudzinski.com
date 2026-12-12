@@ -6,20 +6,20 @@ pgp_key_fingerprint: 9670 B378 988E 18A5 B30E 75D7 5CDE 946A 4160 C229
 pgp_signature: |
   -----BEGIN PGP SIGNATURE-----
 
-  iQJoBAABCABSFiEElnCzeJiOGKWzDnXXXN6UakFgwikFAmsdjosbFIAAAAAABAAO
+  iQJoBAABCABSFiEElnCzeJiOGKWzDnXXXN6UakFgwikFAmsdkYEbFIAAAAAABAAO
   bWFudTIsMi41KzEuMTIsMCwzGBxkb21pbmlrQGxhYnVkemluc2tpLmNvbQAKCRBc
-  3pRqQWDCKarkD/9TinbmoGRrMZXeUA9O8emSmK9mrrt307Nzcnt25B6XyLri1Q1P
-  LQlDaIGbJLKbGO6U2Wv/aTAf3D2prd8WffYcqe1f5bc0PYUpxsCDgadZotdGUaoq
-  phO3sA4lbrPG0aBB7vPVmLDf5T8wR46f/exb/YMk2EZU2SGLr8Js1eZN+iptziC2
-  Hr9AqnEqiiuj+Vw22x5JYlsBjdpdctt0GHhGyaD++dTTSWRPgiY7F4N5PdN+Gxnm
-  6r4m6/HaHXL1zT7LcmU7YZZxE643KPrqRvZDcU8MHvQ8XffxobaWH2BBDcAmeO46
-  KgYLFD67udaBg79Y6EmZxbnmL7Mqds5oTdkgKclxSEyMkMoxgc8u4dhDvMnAK4hC
-  GW3SchilCmD5a4Y1De+nbtgAzUvsqIzJl0pMAQNSFJ/wMYm0IXhwW0KhrLkOKqGY
-  zzKNU4F/WwEq96jwoJtVbKVwgSrUN7TTjKWQmPmqhjEPgtRK3zRhchmYT223590n
-  ug/FwL1ZLArcW86DFlsNnL96VyAkXn8xnvTy2jYHC/jS7gCBgmUxsxV1uvT1NNta
-  DLRBvBWzkA04CuknIfbJ+APYrTmADRo0wjJVYQXhgr8Uia+z31m1BUY3nhsJisSf
-  8kQ8zkAGhuNXUV3Rst/kITYXq7pB97YYwFYTVQdC2d1XaiisOInigdtIxw==
-  =qyfz
+  3pRqQWDCKTEAD/9nKhNe7Fk3cs1iwBIP8I6lgLV1TrQd9hRyRorG10Ey1jN3r4ZF
+  UoNgWa/Fjp3uB+QAHtOLcmxIbhlaQXPJVMg5iCm5KPtDAap0a0gEkF2l8PAzkv/Q
+  eHOoowBmK7KHdjTI+KhP+lNFtUdI28HoXpMST8h23I3LGc6L7elLoHKtlLAVzxlS
+  jIizLJWqAfa9tEamW7tEmXHZw6ME6gOBF44UjiRRKcPRI8gXmH0ehIROP4OqXbrH
+  JNEIJ+6Ji/ayTd2qW79bu0ActinqD1nm5f/7HsEFxRwlcKVr1Pn/TkQ85jpc//ri
+  1779Su1+p5TX7gJwHvJZnoGETgrw+qS/SqzXfJ4bI4g1Ny/pD/FfGCtKNmDeC0NJ
+  BI0oh4xCQvDUE7kKN6CDpEmA1WOsRkF4+aLixwIg8DNPpHGrlP73ZCx8YS0Lzj6m
+  lD+EAYLZeShKKW6r+Wp4jBkPBB/YvvgINpZpbnzK98DPNLT6K4dnR1TCg+s+10Lx
+  y18Y8koH2Jb/4/gxgk5AK4LyUyrXoQPW7UMWmNG0C/h6CCfhfjx70r1I+WIkVj/G
+  y8GoM7/reoCqK1D86z5M4FL++HZEDcB9iutCN7Wt1rebHARH1ykXeCaV9/xAL10e
+  Z6HCCCIdmZZp47yyJyrZ1v6JpOH3+WxC2wxilHeTh3p20oDBr9Ek5vkf6g==
+  =+88l
   -----END PGP SIGNATURE-----
 tags:
   - bezpieczeństwo
@@ -33,53 +33,59 @@ toc: false
 
 Nie ma tygodnia, żebym nie czytał o kolejnym wycieku danych. I coraz częściej łapię się na tym, że w zdaniu, które właśnie napisałem, najbardziej przeszkadza mi słowo „kolejnym”.
 
-Od jakiegoś czasu prowadzę DataLeakTracker. Zbieram informacje o wyciekach, sprawdzam źródła i próbuję ustalić, co właściwie się wydarzyło, komu skradziono dane i ilu osób to dotyczy. Sensacyjnych doniesień jest w internecie pod dostatkiem. Nie widzę powodu, żeby je powielać, a tym bardziej żeby publikować bazy z cudzymi danymi.
+Od jakiegoś czasu prowadzę DataLeakTracker. Przy okazji każdego takiego wycieku próbuję się dowiedzieć, co właściwie wyciekło i od kogo. Z tym „od kogo” bywa zresztą dość zabawnie, o ile w ogóle można tu mówić o czymś zabawnym. Mogę przecież nigdy w życiu nie słyszeć o firmie, z której ktoś właśnie ukradł moje dane.
+
+Wystarczy, że słyszała o niej firma, której te dane podałem.
+
+Czytam więc komunikaty jednej i drugiej, porównuję daty, sprawdzam źródła i próbuję ustalić, ilu osób dotyczy incydent. Nie widzę powodu, żeby przy okazji powielać każdą sensację, która pojawiła się w internecie, a tym bardziej żeby publikować bazy z cudzymi danymi.
 
 Czasem wyciekają adresy e-mail i numery telefonów. Innym razem adresy zamieszkania, numery PESEL, dokumenty czy informacje finansowe. Firma albo instytucja, z której wyciekły dane, zapewnia, że wyjaśnia sprawę i wdraża odpowiednie procedury. Zanim zdąży ją wyjaśnić, ja już czytam podobny komunikat na stronie innej firmy.
 
 Przeraża mnie, że zaczynam się do tego przyzwyczajać.
 
-Równie dobrze w którejś z tych baz mogą się znaleźć moje dane. Ktoś może się dostać na moje konto albo włamać do systemu, z którego korzystam. Fakt, że zawodowo zajmuję się bezpieczeństwem, niewiele mi pomoże, jeżeli mój PESEL wycieknie z bazy, do której sam nigdy nie miałem dostępu.
+Mogę sobie zawodowo zajmować się bezpieczeństwem, pilnować dostępu do własnych kont i poświęcić dowolną ilość czasu na zabezpieczanie swojej infrastruktury. Chętnie się natomiast dowiem, w jaki sposób mam zabezpieczyć swój PESEL w bazie danych firmy, o której istnieniu dowiedziałem się z zawiadomienia o wycieku.
 
-Jak my się właściwie mamy przed tym bronić?
+## Kto mi pozwoli sprawdzić, czy moje dane są bezpieczne?
 
-## Nierówna walka
+Przypuśćmy, że wiem, w której firmie znajdują się moje dane, wiem, z jakiego systemu korzysta ta firma, i mam dość konkretne podejrzenia co do bezpieczeństwa tego systemu. Czy mogę sobie usiąść wieczorem przy komputerze i sprawdzić, czy mam rację?
 
-Gdybym chciał sprawdzić, czy da się włamać do systemu, za którego bezpieczeństwo odpowiadam, musiałbym najpierw ustalić, co wolno mi przetestować, i uzyskać na to zgodę.
+No właśnie.
 
-Człowiek, który chce się do tego samego systemu włamać, może zacząć od razu.
+Gdyby dla odmiany ktoś wpadł na pomysł, żeby w ten sposób sprawdzić bezpieczeństwo systemu, za który ja odpowiadam, to też chciałbym wiedzieć, kto mu na to pozwolił i na co konkretnie się z nim umówił. Zwłaszcza gdyby w trakcie sprawdzania użytkownicy stracili możliwość pracy.
 
-Mnie akurat odpowiada to, że zanim ktoś zacznie eksperymentować na środowisku produkcyjnym, musi się zastanowić, co przy okazji może przestać działać. Sam chciałbym wiedzieć, jakie uprawnienia ma ten człowiek, co zamierza zmienić i kto weźmie za to odpowiedzialność. Zwłaszcza gdybym miał później tłumaczyć użytkownikom, dlaczego nie mogą pracować.
+I tu mam pewien kłopot z narzekaniem na procedury, bo sporą część tych, na które mógłbym sobie teraz ponarzekać, sam bym wprowadził.
 
-Tyle że po naszej stronie, po stronie Blue Teamu, ktoś jeszcze musi uzasadnić przed zarządem wydatek na testy, uzyskać zgodę komitetu zmian, udokumentować, co zrobiliśmy, i przygotować raport. Dochodzą do tego szkolenia, audyty, certyfikacja, wymagania RODO i normy ISO 27001.
+Chciałbym chociażby wiedzieć, co może przestać działać po zmianie konfiguracji na produkcji i jak zamierzamy przywrócić poprzednią konfigurację, gdyby się okazało, że jednak nie przewidzieliśmy wszystkiego. W zależności od organizacji trzeba jeszcze uzasadnić przed zarządem wydatek na testy, uzgodnić ich zakres, uzyskać zgodę komitetu zmian i udokumentować, co się zrobiło. Do tego dochodzą audyty, szkolenia, certyfikacja, RODO, ISO 27001.
 
-Przestępca może mieć dość mgliste pojęcie o tym, jak zbudowaliśmy naszą infrastrukturę. Wystarczy, że znajdzie w niej jeden słaby punkt. Jeżeli dzisiaj mu się nie uda, spróbuje jutro. Za ewentualny przestój na produkcji też będziemy się tłumaczyli my.
+Człowiek, który zamierza te dane ukraść, może sobie darować całą tę korespondencję.
 
-Tak było na długo przed pojawieniem się modeli językowych. Zmienia się za to koszt kolejnych prób i ilość czasu, jaką atakujący musi im osobiście poświęcić.
+Oczywiście mógł ją sobie darować również dawniej. Zastanawia mnie, ile czasu musiałby wtedy poświęcić na sprawdzenie swoich przypuszczeń i ile z tego czasu dzisiaj może spokojnie przespać.
 
-## Ile pracy można zlecić agentowi?
+## Co się dzieje po naciśnięciu Enter?
 
-Do niedawna, kiedy ktoś mówił o automatyzacji ataków, myślałem głównie o skryptach, gotowych exploitach i narzędziach wykonujących to, co ktoś wcześniej w nich zaprogramował. W przypadku agentów AI część decyzji o tym, co zrobić dalej, podejmuje model językowy na podstawie wyników poprzednich działań.
+Jakiś czas temu, pisząc o script kiddie, pozwoliłem sobie na odrobinę złośliwości. Napisałem, że kiedyś przynajmniej trzeba było umieć rozpakować ZIP-a.
 
-Weźmy taki ARTEX. To platforma do autonomicznych testów penetracyjnych. Korzysta z zewnętrznych modeli językowych i narzędzi, którymi posługują się pentesterzy. Operator określa cel, a agenci mogą sami podzielić pracę na etapy, przeprowadzić rozpoznanie, sprawdzić podatności i przeanalizować wyniki.
+Pomyślałem o tym tekście, kiedy czytałem materiały dotyczące ARTEX.
 
-Łatwo sobie wyobrazić, ile czasu może w ten sposób zaoszczędzić zespół pentesterów. Z tej samej oszczędności czasu korzystają też przestępcy.
+Z gotowego skryptu czy exploita mógł korzystać człowiek, który nie miał pojęcia, dlaczego ten kawałek kodu działa. Interesuje mnie jednak sytuacja, w której skrypt skończył pracę, wypisał na ekranie kilka informacji i człowiek siedzący przed monitorem miał mniej więcej takie samo pojęcie o tym, co z nimi zrobić, jak o kodzie, który przed chwilą uruchomił.
 
-5 listopada 2026 roku CERT-EU opublikował ostrzeżenie o kampaniach, w których różne grupy wykorzystywały ARTEX. Tego samego dnia Check Point Research opisał kampanie, w których po wyznaczeniu celu operator miał już niewiele do zrobienia. Znaczną część pracy agenci wykonywali samodzielnie.
+Otóż tę część pracy też można już komuś zlecić.
 
-Badacze Check Point znaleźli 2557 systemów, na których działały lub wcześniej działały panele ARTEX. W chwili badania 1608 z nich było aktywnych i publicznie dostępnych.
+ARTEX jest platformą do autonomicznych testów penetracyjnych. Korzysta z zewnętrznych modeli językowych i narzędzi używanych przez pentesterów. Po określeniu celu przez operatora agenci mogą sami zaplanować pracę, przeprowadzić rozpoznanie i sprawdzić podatności. Najciekawsze dla mnie jest to, że agent może sam zinterpretować wynik i na tej podstawie zdecydować, co zrobi dalej. Nie musi czekać, aż człowiek przeczyta wynik i wyda następne polecenie.
 
-Z tych liczb nie dowiemy się, ile osób padło ofiarą ataków ani do ilu systemów udało się włamać. Widać za to, że etap pojedynczych eksperymentów mamy już za sobą.
+5 listopada 2026 roku CERT-EU opublikował ostrzeżenie dotyczące kampanii, w których różne grupy wykorzystywały ARTEX. Tego samego dnia Check Point Research opisał przypadki, w których udział operatora po wyznaczeniu celu był już minimalny.
 
-Chętnie dowiedziałbym się, ile prób podjęli ci agenci, ile razy się pomylili i jak często operator musiał po nich poprawiać. Pełnego bilansu nie znamy. Nie mam też powodu zakładać, że każdy agent poradzi sobie równie dobrze jak doświadczony pentester.
+W opracowaniu Check Point pojawiają się dwie liczby. Badacze znaleźli 2557 systemów, na których działały lub wcześniej działały panele ARTEX. W chwili badania 1608 z nich było aktywnych i publicznie dostępnych.
 
-Tylko czy musi?
+Gdybym chciał na tej podstawie dopisać do DataLeakTrackera choćby jeden wyciek, miałbym problem. Wiem, ile znaleziono paneli. Nadal nie wiem, do ilu systemów się włamano, ile prób zakończyło się niepowodzeniem i ile razy ktoś musiał usiąść przy komputerze i poprawić to, co agent zdążył zrobić pod jego nieobecność.
 
-Ktoś, kto do tej pory nie potrafił samodzielnie zaplanować i przeprowadzić większego rozpoznania, może dziś zlecić część tej pracy agentom. Nadal może mu się nie udać. Mnie interesuje, ile takich osób w ogóle podjęłoby próbę, gdyby musiały poświęcić na nią tyle czasu i zdobyć tyle doświadczenia co jeszcze kilka lat temu.
+Chętnie poznałbym te liczby. Chociaż gdyby się okazało, że doświadczony pentester poradził sobie z jakimś zadaniem znacznie lepiej od agenta, to jakoś szczególnie by mnie to nie uspokoiło. Spodziewałbym się zresztą, że sobie poradzi.
+
+Bardziej mnie interesuje, jak z tym samym zadaniem poradziłby sobie bohater mojego poprzedniego tekstu, gdyby po zakończeniu pracy skryptu mógł jeszcze skorzystać z pomocy agenta.
 
 ## A co właściwie może zrobić Blue Team?
 
-Najprościej byłoby odpowiedzieć, że my też możemy sobie tę pracę zautomatyzować. Zresztą już to robimy. AI pomaga nam analizować logi, łączyć ze sobą zdarzenia z różnych systemów, wychwytywać anomalie, szukać podatności i reagować na incydenty. Spodziewam się, że będziemy z tej pomocy korzystali coraz częściej.
+Najprościej byłoby odpowiedzieć, że my też możemy sobie tę pracę zautomatyzować. Zresztą już to robimy. AI pomaga nam analizować logi, łączyć ze sobą zdarzenia z różnych systemów, wychwytywać anomalie, szukać podatności i reagować na incydenty.
 
 Zastanawiam się tylko, jakie uprawnienia byłbym gotów nadać takiemu agentowi na produkcji.
 
@@ -87,36 +93,30 @@ Mogę mu zlecić przeanalizowanie logów i sprawdzić, czy wnioski, do których 
 
 Jeżeli każę mu czekać na moją decyzję, to jak szybko jestem w stanie ją podjąć? A jeżeli pozwolę mu działać od razu i okaże się, że się pomylił, kto będzie przywracał usługę do życia?
 
-Właśnie w tym miejscu kończy się dla mnie podobieństwo między automatyzacją ataku a automatyzacją obrony. Mnie obchodzi, czy po mojej interwencji system będzie jeszcze działał. Człowieka, który próbuje się do niego włamać, może to zupełnie nie interesować.
+Przy okazji chętnie bym się dowiedział, dlaczego do działania tej usługi w ogóle potrzebne jest konto z takimi uprawnieniami.
 
-Czasami mam wrażenie, że dużo łatwiej przychodzi nam wykazanie, że spełniliśmy wszystkie wymagania, niż ustalenie, czy potrafimy sobie poradzić w takiej sytuacji. Możemy mieć certyfikat, pozytywny wynik audytu, przeszkolonych ludzi i drogie oprogramowanie klasy enterprise. A potem okazuje się, że ktoś miał dostęp, którego nigdy nie powinien był dostać, wystawiliśmy źle zabezpieczony interfejs albo nie zainstalowaliśmy poprawki.
+Od tego zacząłbym rozmowę o automatyzacji obrony. Wybór modelu językowego do analizy logów może chwilę poczekać.
 
-Chciałbym wiedzieć, jak długo taki dostęp mógłby u nas pozostać niezauważony. To pytanie zadałbym również dzień po pomyślnie zakończonym audycie.
+Możemy mieć przeszkolonych ludzi, drogie oprogramowanie klasy enterprise i świeżo odebrany certyfikat, a przy okazji od lat utrzymywać dostęp, którego już dawno nikt nie potrzebuje. Ciekaw jestem, ile czasu zajęłoby nam ustalenie, co przestanie działać, jeżeli ten dostęp dzisiaj odbierzemy. To pytanie zadałbym również dzień po pomyślnie zakończonym audycie.
 
 ## Po co nam te dane?
 
 W komunikacie dotyczącym ARTEX CERT-EU zaleca ograniczenie liczby systemów dostępnych z internetu, pilne instalowanie aktualizacji, stosowanie MFA, kontrolę aktywności kont uprzywilejowanych, monitoring i analizę podatności.
 
-Czytam te zalecenia i próbuję sobie przypomnieć, od ilu lat je znam.
+Z całej tej listy najchętniej zatrzymałbym się przy pierwszym punkcie. Żeby ograniczyć liczbę systemów dostępnych z internetu, wypadałoby wiedzieć, ile ich mamy. A jeżeli interesuje mnie bezpieczeństwo moich danych, do tej listy muszę jeszcze dopisać systemy dostawców, z którymi zintegrowała się firma, której powierzyłem dane. I tak wróciłem do firmy, o której istnieniu nie miałem pojęcia.
 
-A teraz spróbujmy ustalić, ile właściwie mamy systemów, co od czego zależy, z iloma dostawcami się integrujemy i do jakich danych każdy z nich ma dostęp. Każdej z tych integracji trzeba później pilnować. Im więcej mamy takich zależności, tym trudniej nadążyć z aktualizacjami i sprawdzić, czy po drodze czegoś nie przeoczyliśmy.
+Mogę kupić kolejnego EDR-a, zatrudnić jeszcze jednego specjalistę i nadal przy projektowaniu najzwyklejszej tabeli w bazie danych dołożyć sobie i temu człowiekowi pracy na najbliższych kilka lat.
 
-Możemy kupić kolejnego EDR-a i zatrudnić jeszcze jednego specjalistę. Mnie jednak przy okazji kolejnych wycieków coraz częściej zastanawia coś, o co sam powinienem pytać już w trakcie projektowania systemu.
+Wystarczy, że dodam kolumnę PESEL.
 
-Po co nam w ogóle ten PESEL w bazie?
+Załóżmy, że bez tego numeru nie da się załatwić sprawy, z którą przyszedł do nas klient. Rozumiem, dlaczego muszę go dzisiaj od klienta dostać. Dużo mniej oczywiste jest dla mnie, z jakiego powodu miałbym go jeszcze mieć, kiedy ten sam klient przyjdzie do mnie po kilku latach w zupełnie innej sprawie.
 
-Być może był nam potrzebny do załatwienia konkretnej sprawy. W porządku. Sprawę załatwiliśmy. Jak długo jeszcze musimy go przechowywać i co się z nim stanie, kiedy ten czas minie?
+Jeżeli muszę go przez ten czas przechowywać, chciałbym wiedzieć, do kiedy. A potem chętnie zajrzałbym do bazy dzień po upływie tego terminu.
 
-Z perspektywy człowieka projektującego bazę danych to jedno pole w tabeli. Z perspektywy człowieka, którego dane właśnie wyciekły, ma dość istotne znaczenie, czy to pole w dniu wycieku było jeszcze wypełnione.
+Bo gdybym znalazł tam swój PESEL, to przyznam szczerze, że średnio interesowałoby mnie, jak dobrze firma opisała w procedurze jego usuwanie.
 
-## I co dalej?
+I tu wracam do pytania, z którym siadałem do pisania tego tekstu. Jak mamy dotrzymać kroku komuś, kto może zlecić agentom całą noc pracy, skoro w razie pomyłki sami możemy unieruchomić usługę, której mamy pilnować? Po drugiej stronie nikt nie musi się z takiej pomyłki tłumaczyć.
 
-Dobrze zaprojektowana infrastruktura i kompetentny zespół potrafią ograniczyć ryzyko, wykryć atak i zmniejszyć rozmiary szkód. W przeciwnym razie trudno byłoby mi znaleźć sens w tym, czym się zajmuję.
+Prowadząc DataLeakTracker, mogę wrócić do opisanego wcześniej incydentu, uzupełnić informacje, sprostować to, co się nie potwierdziło, i dopisać, że firma usunęła podatność. Dobrze, że ją usunęła. Zastanawiam się tylko, co właściwie miałbym dopisać w sprawie danych, które ktoś zdążył sobie wcześniej skopiować.
 
-Tyle że po jakimś czasie o wycieku przestajemy mówić. My zajmujemy się następnym incydentem, a człowiek, którego dane ktoś skopiował, nadal ma ten sam PESEL. Kopie bazy też przecież nie znikają z chwilą, w której firma kończy analizę incydentu.
-
-I kiedy wracam do DataLeakTrackera, żeby opisać następny przypadek, wraca do mnie pytanie, na które coraz trudniej mi odpowiedzieć.
-
-**Jak skutecznie bronić się przed przeciwnikiem, który może automatyzować swoje działania, nie musi przestrzegać żadnych reguł i nie ponosi odpowiedzialności za szkody, które wyrządza?**
-
-Bo ja, im dłużej obserwuję kolejne wycieki, tym mniej jestem przekonany, że mamy na to dobrą odpowiedź.
+I chyba dlatego tak mnie uwiera to „kolejnym”. Ja już siedzę nad następnym wpisem. Człowiek, o którego danych pisałem w poprzednim, nadal ma ten sam PESEL.
