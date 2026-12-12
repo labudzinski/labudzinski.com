@@ -35,10 +35,12 @@ disabled = true
   [[module.mounts]]
     source = 'content'
     target = 'content'
+    files = ['! sklep/**']
 
   [[module.mounts]]
     source = 'static'
     target = 'static'
+    files = ['! images/shop/**']
 
   [[module.mounts]]
     source = 'static/images'

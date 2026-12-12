@@ -33,7 +33,7 @@
 
 {{- $url := .Scratch.Get "canonical" -}}
 {{- $pageType := "WebPage" -}}
-{{- if or .IsHome (in (slice "/posts/" "/projekty/" "/sklep/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
+{{- if or .IsHome (in (slice "/posts/" "/projekty/" "/sklep/" "/uslugi/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
   {{- $pageType = "CollectionPage" -}}
 {{- else if eq .RelPermalink "/o-mnie/" -}}
   {{- $pageType = "ProfilePage" -}}
@@ -49,6 +49,19 @@
 -}}
 {{- if eq $pageType "ProfilePage" -}}
   {{- $page = merge $page (dict "mainEntity" (dict "@id" (index $person "@id"))) -}}
+{{- end -}}
+{{- if and .IsPage (eq .Section "uslugi") -}}
+  {{- $id := printf "%s#service" $url -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" $id)) -}}
+  {{- $graph = $graph | append (dict
+      "@type" "Service"
+      "@id" $id
+      "name" .Title
+      "url" $url
+      "description" $desc
+      "provider" (dict "@id" (index $person "@id"))
+      "mainEntityOfPage" (dict "@id" $url)
+  ) -}}
 {{- end -}}
 {{- if and .IsPage (eq .Section "posts") -}}
   {{- $keywords := slice -}}

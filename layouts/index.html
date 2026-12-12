@@ -1,22 +1,56 @@
 {{ define "main" }}
-  {{ partial "site_hero.html" . }}
-  <section class="page-section home-posts" id="wpisy" aria-labelledby="section-blog">
+  {{ $posts := (site.GetPage "/posts").RegularPages.ByDate.Reverse }}
+  <div class="home-intro">
+    {{ partial "site_hero.html" . }}
+    {{ range first 1 $posts }}
+      {{ partial "post_feed_item.html" (dict "post" . "featured" true "dateFormat" "2 January 2006") }}
+    {{ end }}
+  </div>
+  <section class="home-section" aria-labelledby="home-projects">
     <div class="section-heading">
-      {{ partial "section_head.html" (dict "title" "Najnowsze wpisy" "id" "section-blog") }}
-      <a class="text-link" href="{{ "/posts/" | relURL }}">Archiwum {{ partial "icon.html" (dict "name" "arrow") }}</a>
+      <h2 class="section-head" id="home-projects">Wybrane projekty</h2>
+      <a class="text-link" href="/projekty/">Wszystkie projekty {{ partial "icon.html" (dict "name" "arrow") }}</a>
     </div>
-    {{ partial "post_list.html" (dict "context" . "section" "posts" "limit" 7 "feature_first" true "show_more" true "show_more_text" "Wszystkie wpisy →" "show_more_url" "/posts/") }}
-  </section>
-  <section class="page-section content" aria-labelledby="section-praktyka">
-    {{ partial "section_head.html" (dict "title" "Z warsztatu" "id" "section-praktyka") }}
-    <ul>
-      <li><a href="/posts/moj-backup/">Jak robię kopie zapasowe na MacBooku</a> i <a href="/posts/backup-schrodingera/">dlaczego warto sprawdzić odtwarzanie danych</a></li>
-      <li><a href="/posts/batch-request-3-1-2/">Wiele wywołań API w jednym żądaniu HTTP</a> i <a href="/projekty/batch-request/">biblioteka Batch Request dla PHP</a></li>
-      <li><a href="/projekty/dataleaktracker/">Jak dokumentuję incydenty w DataLeakTracker</a> i <a href="/posts/wyciek-u-dostawcy-obowiazek-u-klienta/">co wyciek u dostawcy oznacza dla klientów</a></li>
+    <ul class="home-projects">
+      {{ range .Params.highlights }}
+        {{ $project := site.GetPage (printf "/projekty/%s" .project) }}
+        <li class="project-card">
+          {{ partial "project_brand.html" (dict "page" $project) }}
+          <h3 class="project-card__title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }} {{ partial "icon.html" (dict "name" "arrow") }}</a></h3>
+          <p class="project-card__desc">{{ .text }}</p>
+        </li>
+      {{ end }}
     </ul>
   </section>
-  <section class="page-section topics-section" aria-labelledby="section-tematy">
-    <p class="eyebrow" id="section-tematy">Przeglądaj według tematu</p>
-    {{ partial "tag_chips.html" (dict "limit" 8 "show_more" true "show_more_text" "Wszystkie tematy →" "show_more_url" "/tags/") }}
+  <div class="home-section home-reading">
+    <section id="wpisy" aria-labelledby="home-blog">
+      <div class="section-heading">
+        <h2 class="section-head" id="home-blog">Więcej z bloga</h2>
+        <a class="text-link" href="/posts/">Archiwum {{ partial "icon.html" (dict "name" "arrow") }}</a>
+      </div>
+      {{ range first 6 (after 1 $posts) }}
+        <a class="home-story" href="{{ .RelPermalink }}">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+          <span>{{ .Title }}</span>
+          {{ partial "icon.html" (dict "name" "arrow") }}
+        </a>
+      {{ end }}
+    </section>
+    <aside class="home-aside">
+      <nav class="topic-related" aria-label="Tematy bloga">
+        <h2>Tematy bloga</h2>
+        {{ partial "tag_chips.html" (dict "limit" 8) }}
+        <a class="text-link" href="/tags/">Wszystkie tematy {{ partial "icon.html" (dict "name" "arrow") }}</a>
+      </nav>
+      <div class="content">{{ .Content }}</div>
+    </aside>
+  </div>
+  <section class="offer-contact collaboration-card home-services">
+    <div>
+      <p class="eyebrow">Usługi</p>
+      <h2>Pracujesz nad nowym systemem?</h2>
+      <p>Pomogę Ci zaplanować architekturę, ocenić istniejący kod lub sprawdzić, gdzie w Twojej firmie przyda się AI.</p>
+    </div>
+    <a class="button button--primary" href="/uslugi/">Zobacz usługi {{ partial "icon.html" (dict "name" "arrow") }}</a>
   </section>
 {{ end }}

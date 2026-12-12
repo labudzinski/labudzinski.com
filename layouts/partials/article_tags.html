@@ -1,7 +1,7 @@
 <ul class="tag-chips article__tags" aria-label="Tagi">
   {{- range . -}}
     <li class="tag-chips__item">
-      <a class="tag-chips__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      <a class="tag-chips__link" href="{{ .RelPermalink }}">{{ partial "topic_name.html" . }}</a>
     </li>
   {{- end -}}
 </ul>

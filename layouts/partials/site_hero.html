@@ -1,21 +1,9 @@
-{{- $startYear := .Params.career_start | default 2002 -}}
-{{- $years := sub now.Year $startYear -}}
-{{- $yearLabel := "lat" -}}
-{{- if eq $years 1 -}}{{- $yearLabel = "rok" -}}
-{{- else if and (ge (mod $years 10) 2) (le (mod $years 10) 4) (or (lt (mod $years 100) 12) (gt (mod $years 100) 14)) -}}{{- $yearLabel = "lata" -}}{{- end -}}
 <header class="site-hero">
-  {{- if .IsHome -}}
-  <p class="eyebrow">Blog · {{ .Site.Params.author }}</p>
+  <p class="eyebrow">{{ .Site.Params.author }}</p>
   <h1 class="site-hero__name">Architektura, bezpieczeństwo <span class="accent-text">i kod.</span></h1>
-  <p class="site-hero__lead">{{ .Description }}</p>
+  <p class="site-hero__lead">{{ .Params.intro }}</p>
   <div class="site-hero__actions">
-    <a class="button button--primary" href="#wpisy">Czytaj wpisy {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
-    <a class="button button--quiet" href="{{ "/o-mnie/" | relURL }}">O mnie {{ partial "icon.html" (dict "name" "arrow") }}</a>
+    <a class="button button--primary" href="#wpisy">Czytaj blog {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
+    <a class="button button--quiet" href="/o-mnie/">O mnie {{ partial "icon.html" (dict "name" "arrow") }}</a>
   </div>
-  {{- else -}}
-  <p class="eyebrow">O mnie</p>
-  <h1 class="site-hero__name">{{ .Params.tagline | default .Site.Title }}</h1>
-  <p class="site-hero__lead">{{ .Site.Params.bio }}</p>
-  {{- end -}}
-  <p class="site-hero__experience">{{ $years }} {{ $yearLabel }} doświadczenia · Software Architect &amp; Engineer</p>
 </header>

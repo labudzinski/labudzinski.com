@@ -1,10 +1,13 @@
 {{- $items := slice -}}
 {{- range .Ancestors.Reverse -}}
   {{- $name := .Title -}}
-  {{- if .IsHome }}{{ $name = "Blog" }}
+  {{- if .IsHome }}{{ $name = cond (or (eq $.Section "uslugi") (eq $.Type "wspolpraca")) "Strona główna" "Blog" }}
+  {{- else if eq .RelPermalink "/uslugi/" }}{{ $name = .LinkTitle }}
   {{- else if eq .RelPermalink "/posts/" }}{{ $name = "Archiwum bloga" }}
   {{- else if eq .Kind "taxonomy" }}{{ $name = "Tematy bloga" }}{{ end -}}
   {{- $items = $items | append (dict "name" $name "url" .Permalink) -}}
 {{- end -}}
 {{- $label := strings.TrimSuffix (printf " :: %s" site.Title) (.Scratch.Get "seoTitle") -}}
+{{- if eq .Kind "term" }}{{ $label = partial "topic_name.html" . }}{{ end -}}
+{{- if eq .RelPermalink "/uslugi/" }}{{ $label = .LinkTitle }}{{ end -}}
 {{- return ($items | append (dict "name" $label "url" (.Scratch.Get "canonical"))) -}}

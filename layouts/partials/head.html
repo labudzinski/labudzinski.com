@@ -1,5 +1,13 @@
 {{- $url := .Permalink -}}
 {{- $number := 1 -}}
+{{- /* Hugo keeps the first pagination order for the head and the page body. */ -}}
+{{- if eq .Kind "taxonomy" -}}
+  {{- $topics := slice -}}
+  {{- range .Data.Terms.ByCount }}{{ $topics = $topics | append .Page }}{{ end -}}
+  {{- $pager := .Paginate $topics -}}
+{{- else if eq .Kind "term" -}}
+  {{- $pager := .Paginate .Pages.ByDate.Reverse -}}
+{{- end -}}
 {{- if in (slice "section" "taxonomy" "term") .Kind -}}
   {{- $number = .Paginator.PageNumber -}}
   {{- $url = .Paginator.URL | absURL -}}

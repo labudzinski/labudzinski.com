@@ -17,7 +17,7 @@ from urllib.error import HTTPError
 
 BASE = "https://labudzinski.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-REQUIRED = {"/", "/posts/", "/o-mnie/", "/projekty/", "/sklep/", "/prywatnosc/"}
+REQUIRED = {"/", "/posts/", "/o-mnie/", "/uslugi/", "/wspolpraca/", "/projekty/", "/prywatnosc/"}
 BLOCK = re.compile(r"\b(noindex|nofollow|none|noarchive|nosnippet)\b", re.I)
 
 
@@ -30,8 +30,9 @@ class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.meta, self.ids, self.refs, self.canon = {}, set(), [], []
-        self.text = {"title": [], "h1": [], "schema": []}
+        self.text = {"title": [], "h1": [], "h2": [], "schema": []}
         self.active = self.lang = self.refresh = ""
+        self.offer_links = set()
         self.feed(html)
         self.close()
 
@@ -48,9 +49,13 @@ class Page(HTMLParser):
                 self.refresh = a["content"]
         if tag == "link" and a.get("rel") == "canonical":
             self.canon.append(a["href"])
-        if tag in ("title", "h1") or (tag == "script" and a.get("type") == "application/ld+json"):
+        if tag in ("title", "h1", "h2") or (tag == "script" and a.get("type") == "application/ld+json"):
             self.active = "schema" if tag == "script" else tag
             self.text[self.active].append("")
+        if tag == "a" and "offer-link" in a.get("class", "").split():
+            self.offer_links.add(a["href"])
+        if tag == "input" and "data-index" in a:
+            self.search_index = a["data-index"]
         if tag == "img":
             check(all(k in a for k in ("alt", "width", "height")), a)
         for key in ("href", "src"):
@@ -118,6 +123,17 @@ def validate(page, path, titles, descriptions):
     person = graph["Person"]
     check(person["url"] == BASE + "/o-mnie/" and person["name"] == page.one("author"), path)
     check(any(n["@type"].endswith("Page") and n["url"] == url for n in graph.values()), path)
+    if path == "/uslugi/":
+        check("CollectionPage" in graph and len(page.offer_links) >= 8, path, "missing offers")
+        check(("a", "mailto:wspolpraca@lemric.com") in page.refs, path, "missing business contact")
+    elif path.startswith("/uslugi/"):
+        service = graph["Service"]
+        check(service["provider"]["@id"] == person["@id"], path)
+        check(service["mainEntityOfPage"]["@id"] == service["url"] == url, path)
+        check(service["name"] == page.one("h1") and service["description"] == desc, path)
+        check(graph["WebPage"]["mainEntity"]["@id"] == service["@id"], path)
+        check(any(unquote(ref) == "mailto:wspolpraca@lemric.com?subject=" + service["name"]
+                  for tag, ref in page.refs if tag == "a"), path, "missing service contact")
     if path == "/o-mnie/":
         check(graph["ProfilePage"]["mainEntity"]["@id"] == person["@id"], path)
     if path != "/":
@@ -148,6 +164,7 @@ def audit(origin, root=None):
     check(rules.site_maps() == [BASE + "/sitemap.xml"], "sitemap declaration")
     urls = sitemap(fetch(origin, "/sitemap.xml", {"application/xml", "text/xml"}))
     check(REQUIRED <= urls.keys(), "missing required routes", REQUIRED - urls.keys())
+    check(not any(p.startswith("/sklep/") for p in urls), "shop in sitemap")
     articles = {p for p in urls if re.fullmatch(r"/posts/[^/]+/", p)}
     check(articles and urls["/"] == max(urls[p] for p in articles), "home lastmod")
     pages, links, assets, titles, descriptions = {}, {}, set(), set(), set()
@@ -168,6 +185,16 @@ def audit(origin, root=None):
             check(path in urls, "missing from sitemap", path)
             validate(page, path, titles, descriptions)
         links[path] = set()
+    search_index = pages["/"].search_index
+    check(re.fullmatch(r"/search\.[a-f0-9]+\.json", search_index), search_index)
+    items = json.loads(fetch(origin, search_index, {"application/json"}))
+    for item in items:
+        target = urlsplit(item["url"])
+        check(item["title"] and not target.netloc and target.path in urls, "search result", item)
+        check(not target.fragment or unquote(target.fragment) in pages[target.path].ids, "search fragment", item)
+    offers = pages["/uslugi/"].offer_links
+    check(offers == {p for p in urls if re.fullmatch(r"/uslugi/[^/]+/", p)}, "service URLs")
+    check(articles | offers <= {item["url"] for item in items}, "incomplete search index")
     for path, page in pages.items():
         for tag, ref in page.refs:
             u = urlsplit(urljoin(BASE + path, ref))
@@ -204,12 +231,13 @@ def audit(origin, root=None):
     archive = {link for p, targets in links.items() if p == "/posts/" or p.startswith("/posts/page/")
                for link in targets if link in articles}
     check(archive == articles, "posts missing from archive", articles - archive)
-    try:
-        fetch(origin, "/seo-missing-72e8/")
-    except HTTPError as error:
-        check(error.code == 404, error)
-    else:
-        raise ValueError("soft 404")
+    for missing in ("/seo-missing-72e8/", "/sklep/", "/sklep/detektywi-z-wifi/"):
+        try:
+            fetch(origin, missing)
+        except HTTPError as error:
+            check(error.code == 404, error)
+        else:
+            raise ValueError(f"unexpected page at {missing}")
     print(f"SEO OK: {len(urls)} canonical URLs, {len(articles)} articles, "
           f"{len(routes)} HTML routes, {len(assets)} linked resources")
 

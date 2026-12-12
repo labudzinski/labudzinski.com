@@ -20,7 +20,7 @@
   <ul class="tag-chips">
     {{- range $terms -}}
       <li class="tag-chips__item">
-        <a class="tag-chips__link" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="tag-chips__count">({{ .Count }})</span></a>
+        <a class="tag-chips__link" href="{{ .Page.RelPermalink }}">{{ partial "topic_name.html" .Page }} <span class="tag-chips__count">({{ .Count }})</span></a>
       </li>
     {{- end -}}
     {{- if and $showMore $limitExceeded -}}

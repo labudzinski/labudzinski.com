@@ -1,0 +1,14 @@
+{{- $links := slice -}}
+{{- if eq .url "/o-mnie/" -}}
+  {{- $links = slice (dict "title" "LinkedIn" "url" site.Params.linkedin) (dict "title" "GitHub" "url" site.Params.github) -}}
+{{- else -}}
+  {{- $pages := (site.GetPage .url).Pages.ByTitle -}}
+  {{- if eq .url "/uslugi/" }}{{ $pages = $pages.ByWeight }}{{ end -}}
+  {{- if eq .url "/" }}{{ $pages = first 3 (site.GetPage "/posts").RegularPages.ByDate.Reverse }}{{ end -}}
+  {{- range $pages -}}
+    {{- if not (or .Draft .Params.noindex) -}}
+      {{- $links = $links | append (dict "title" .Title "url" .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

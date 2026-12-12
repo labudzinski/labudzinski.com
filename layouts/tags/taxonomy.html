@@ -1,13 +1,38 @@
 {{ define "main" }}
-  <section class="page-section" aria-labelledby="section-tagi">
-    {{ partial "page_heading.html" (dict "title" "tagi" "id" "section-tagi") }}
-    <ul class="tag-chips">
+  {{ partial "article_breadcrumb.html" . }}
+  <div class="topics">
+    <header class="topics-intro">
+      <div>
+        <p class="eyebrow">Blog i projekty</p>
+        <h1>Tematy</h1>
+      </div>
+      <a class="text-link" href="/posts/">Archiwum bloga {{ partial "icon.html" (dict "name" "arrow") }}</a>
+    </header>
+    <details class="topic-index">
+      <summary>Wszystkie tematy od A do Z <span>{{ len .Pages }}</span></summary>
+      <nav aria-label="Alfabetyczny spis tematów">
+        {{ range .Data.Terms.Alphabetical }}
+          <a href="{{ .Page.RelPermalink }}">{{ partial "topic_name.html" .Page }}</a>
+        {{ end }}
+      </nav>
+    </details>
+    <div class="topic-grid">
       {{ range .Paginator.Pages }}
-        <li class="tag-chips__item"><a class="tag-chips__link" href="{{ .RelPermalink }}">{{ .LinkTitle }} <span class="tag-chips__count">({{ len .Pages }})</span></a></li>
+        <section class="topic-preview">
+          <h2><a href="{{ .RelPermalink }}"><span>{{ partial "topic_name.html" . }}</span>
+            <small><span class="visually-hidden">Liczba materiałów </span>{{ len .Pages }}</small>{{ partial "icon.html" (dict "name" "arrow") }}
+          </a></h2>
+          <ul>
+            {{ range first 3 .Pages.ByDate.Reverse }}
+              <li><a href="{{ .RelPermalink }}">
+                {{ if eq .Section "projekty" }}<span class="topic-kind">Projekt</span>{{ end }}
+                {{ .Title }}
+              </a></li>
+            {{ end }}
+          </ul>
+        </section>
       {{ end }}
-    </ul>
+    </div>
     {{ partial "pagination.html" . }}
-    <hr class="zine-rule zine-rule--solid">
-  </section>
-  {{ partial "page_footer.html" . }}
+  </div>
 {{ end }}

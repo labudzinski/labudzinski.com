@@ -1,14 +1,43 @@
 {{ define "main" }}
-  <section class="page-section" aria-labelledby="section-{{ .Title | urlize }}">
-    {{ partial "page_heading.html" (dict "title" .Title "id" (printf "section-%s" (.Title | urlize))) }}
-    {{ if eq .Data.Term "bezpieczenstwo" }}
-      <p><a href="{{ (site.GetPage "/tags/bezpieczeństwo").RelPermalink }}">Pozostałe wpisy o bezpieczeństwie</a></p>
-    {{ else if eq .Data.Term "bezpieczeństwo" }}
-      <p><a href="/tags/bezpieczenstwo/">Zobacz też analizę CVE-2026-8778 w archiwum „Bezpieczenstwo”</a></p>
+  {{ partial "article_breadcrumb.html" . }}
+  <div class="topics">
+    <header class="topics-intro">
+      <div>
+        <p class="eyebrow">Temat</p>
+        <h1>{{ partial "topic_name.html" . }}</h1>
+      </div>
+      <a class="text-link" href="/tags/">Wszystkie tematy {{ partial "icon.html" (dict "name" "arrow") }}</a>
+    </header>
+    {{ $related := slice }}
+    {{ if in (slice "bezpieczeństwo" "bezpieczenstwo") .Data.Term }}
+      {{ $other := cond (eq .Data.Term "bezpieczeństwo") "bezpieczenstwo" "bezpieczeństwo" }}
+      {{ with site.GetPage (printf "/tags/%s" $other) }}{{ $related = $related | append . }}{{ end }}
     {{ end }}
-    {{ partial "post_list_term.html" . }}
-    {{ partial "pagination.html" . }}
-    <hr class="zine-rule zine-rule--solid">
-  </section>
-  {{ partial "page_footer.html" . }}
+    {{ range .Pages.ByDate.Reverse }}
+      {{ range .GetTerms "tags" }}
+        {{ if ne .RelPermalink $.RelPermalink }}{{ $related = $related | append . }}{{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="topic-layout">
+      <div class="topic-results">
+        {{ range .Paginator.Pages }}
+          <article>
+            <div class="topic-meta">
+              {{ if eq .Section "projekty" }}<span class="topic-kind">Projekt</span>{{ else }}<span>Artykuł</span>{{ end }}
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time>
+            </div>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" (dict "name" "arrow") }}</a></h2>
+            <p>{{ .Description | default (.Summary | plainify | truncate 200) }}</p>
+          </article>
+        {{ end }}
+        {{ partial "pagination.html" . }}
+      </div>
+      {{ with first 8 (uniq $related) }}
+        <nav class="topic-related" aria-label="Powiązane tematy">
+          <h2>Powiązane tematy</h2>
+          {{ partial "article_tags.html" . }}
+        </nav>
+      {{ end }}
+    </div>
+  </div>
 {{ end }}

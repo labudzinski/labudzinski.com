@@ -4,7 +4,7 @@
 {{- else if eq .RelPermalink "/posts/" -}}
   {{- $title = "Archiwum bloga" -}}
 {{- else if eq .Kind "term" -}}
-  {{- $title = printf "Tag: %s" .Title -}}
+  {{- $title = printf "Temat: %s" (partial "topic_name.html" .) -}}
 {{- else if eq .Kind "taxonomy" -}}
   {{- $title = "Tematy bloga" -}}
 {{- else if eq .Kind "404" -}}

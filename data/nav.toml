@@ -1,15 +1,32 @@
 [[entries]]
 title = "Blog"
 url = "/"
+label = "Czytaj"
+links = [["Najnowsze wpisy", "/"], ["Archiwum bloga", "/posts/"], ["Wszystkie tematy", "/tags/"]]
+extra = "Ostatnio na blogu"
 
 [[entries]]
 title = "O mnie"
 url = "/o-mnie/"
+label = "Dominik Labudzinski"
+links = [["O mnie", "/o-mnie/"], ["Moje projekty", "/projekty/"]]
+extra = "Profile"
+
+[[entries]]
+title = "Usługi"
+url = "/uslugi/"
+label = "Doradztwo IT"
+links = [["Wszystkie usługi", "/uslugi/"]]
+extra = "Zakres usług"
 
 [[entries]]
 title = "Projekty"
 url = "/projekty/"
+label = "Odkrywaj"
+links = [["Wszystkie projekty", "/projekty/"], ["GitHub", "github"]]
+extra = "Biblioteki i aplikacje"
 
 [[entries]]
-title = "Sklep"
-url = "/sklep/"
+title = "Współpraca"
+url = "/wspolpraca/"
+footer_only = true

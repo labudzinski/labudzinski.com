@@ -1,0 +1,29 @@
+{{ define "main" }}
+  {{ partial "article_breadcrumb.html" . }}
+  {{ $email := (site.GetPage "/uslugi").Params.email }}
+  <div class="offer">
+    <header class="offer-hero">
+      <div>
+        <p class="eyebrow">{{ site.Params.author }} · Doradztwo IT</p>
+        <h1>{{ .Title }}</h1>
+        <p class="offer-lead">{{ .Params.intro }}</p>
+        <a class="button button--primary" href="#pierwsza-wiadomosc">Jak zacząć? {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
+      </div>
+      <aside class="offer-panel" id="kontakt">
+        <h2>Kontakt biznesowy</h2>
+        <a href="mailto:{{ $email }}">{{ $email }} {{ partial "icon.html" (dict "name" "arrow") }}</a>
+        <a href="{{ site.Params.linkedin }}">LinkedIn {{ partial "icon.html" (dict "name" "external") }}</a>
+      </aside>
+    </header>
+    <div class="offer-body">
+      <div class="content">{{ .Content }}</div>
+      <nav aria-label="Poznaj moją pracę">
+        <h2>Poznaj moją pracę</h2>
+        <a href="/uslugi/">Zakres usług {{ partial "icon.html" (dict "name" "arrow") }}</a>
+        <a href="/projekty/">Projekty {{ partial "icon.html" (dict "name" "arrow") }}</a>
+        <a href="/o-mnie/">O mnie {{ partial "icon.html" (dict "name" "arrow") }}</a>
+      </nav>
+    </div>
+    <a class="button button--primary" href="mailto:{{ $email }}">Napisz do mnie {{ partial "icon.html" (dict "name" "arrow") }}</a>
+  </div>
+{{ end }}

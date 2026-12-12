@@ -1,0 +1,28 @@
+{{ define "main" }}
+  {{ partial "article_breadcrumb.html" . }}
+  <div class="offer">
+    <header class="offer-hero">
+      <div>
+        <p class="eyebrow">Dominik Labudzinski · Usługi</p>
+        <h1>{{ .Title }}</h1>
+        <p class="offer-lead">{{ .Params.lead }}</p>
+        <a class="button button--primary" href="#kontakt">{{ .Params.cta }} {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
+      </div>
+      <aside class="offer-panel">
+        <h2>Co otrzymasz?</h2>
+        <ul>{{ range .Params.results }}<li>{{ . }}</li>{{ end }}</ul>
+      </aside>
+    </header>
+    <div class="offer-body">
+      <div class="content">{{ .Content }}</div>
+      <nav aria-label="Powiązane usługi">
+        <h2>W tym obszarze</h2>
+        {{ range where .Parent.RegularPages.ByWeight "Params.area" .Params.area }}
+          {{ if ne .Permalink $.Permalink }}<a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" (dict "name" "arrow") }}</a>{{ end }}
+        {{ end }}
+        <a href="{{ .Parent.RelPermalink }}">Wszystkie usługi {{ partial "icon.html" (dict "name" "arrow") }}</a>
+      </nav>
+    </div>
+    {{ partial "service_contact.html" . }}
+  </div>
+{{ end }}

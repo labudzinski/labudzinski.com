@@ -1,0 +1,15 @@
+{{ $email := .CurrentSection.Params.email }}
+<section class="offer-contact{{ if .IsSection }} collaboration-card{{ end }}" id="kontakt">
+  {{ if .IsSection }}
+    {{ .Content }}
+  {{ else }}
+    <h2>{{ .Params.cta }}</h2>
+    <p>{{ .Params.prompt }}</p>
+  {{ end }}
+  <div class="about-hero__actions">
+    <a class="button {{ if .IsSection }}button--primary{{ else }}button--quiet{{ end }}" href="/wspolpraca/">Jak wygląda współpraca? {{ partial "icon.html" (dict "name" "arrow") }}</a>
+    <a class="button {{ if .IsSection }}button--quiet{{ else }}button--primary{{ end }}" href="mailto:{{ $email }}{{ if .IsPage }}?subject={{ .Title }}{{ end }}">{{ $email }}</a>
+    <a class="button button--quiet" href="{{ site.Params.linkedin }}">LinkedIn {{ partial "icon.html" (dict "name" "external") }}</a>
+    <a class="button button--quiet" href="/projekty/">Zobacz moje projekty {{ partial "icon.html" (dict "name" "arrow") }}</a>
+  </div>
+</section>
