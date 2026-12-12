@@ -6,6 +6,7 @@ series = "Detektywi z Wi-Fi"
 series_note = "Pierwszy tom serii „Detektywi z Wi-Fi”."
 description = "Pierwszy tom serii Detektywi z Wi-Fi — trzynaście spraw splecionych w jedną historię o tym, kto stoi po drugiej stronie ekranu."
 date = 2026-07-08T00:00:00+02:00
+lastmod = 2026-12-12
 draft = false
 image = "/images/shop/detektywi-z-wifi.jpg"
 image_alt = "Okładka książki Detektywi z Wi-Fi: Tajemnice cyfrowego świata"
@@ -17,8 +18,6 @@ publisher_url = "https://wydawnictwo.lemric.com"
 lubimyczytac_url = "https://lubimyczytac.pl/ksiazka/5215154/detektywi-z-wi-fi-tajemnice-cyfrowego-swiata"
 hook = "Trzynaście spraw splecionych w jedną historię i pytanie, które nie daje im spokoju: kto naprawdę stoi po drugiej stronie ekranu?"
 +++
-
-W starym garażu na Zielonych Wzgórzach monitory rzucają blade światło na ściany, a czwórka przyjaciół odkrywa, że w Góraszynie dzieje się coś, czego dorośli nawet nie zauważają. To, co widać na ekranie, jest tylko początkiem większej tajemnicy.
 
 ## O książce
 

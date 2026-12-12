@@ -1,32 +1,23 @@
-{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  {{- /* Fresh home/section lastmod = latest post — same signal DataLeakTracker gets from changed_at. */ -}}
-  {{- $fresh := false -}}
-  {{- range where .Site.RegularPages "Section" "posts" -}}
-    {{- if or (not $fresh) (gt .Lastmod $fresh) -}}
-      {{- $fresh = .Lastmod -}}
-    {{- end -}}
-  {{- end -}}
-  {{- range where .Pages "Sitemap.Disable" "ne" true -}}
-    {{- if .Permalink -}}
-      {{- $lastmod := .Lastmod -}}
-      {{- if and $fresh .IsHome -}}
-        {{- $lastmod = $fresh -}}
-      {{- else if and $fresh (eq .Section "posts") (not .IsPage) -}}
-        {{- $lastmod = $fresh -}}
-      {{- end -}}
-  <url>
-    <loc>{{ .Permalink }}</loc>{{ if not $lastmod.IsZero }}
-    <lastmod>{{ safeHTML ( $lastmod.Format "2006-01-02T15:04:05-07:00" ) }}</lastmod>{{ end }}{{ with .Sitemap.ChangeFreq }}
-    <changefreq>{{ . }}</changefreq>{{ end }}{{ if ge .Sitemap.Priority 0.0 }}
-    <priority>{{ .Sitemap.Priority }}</priority>{{ end }}{{ if .IsTranslated }}{{ range .AllTranslations }}
-    <xhtml:link
-                rel="alternate"
-                hreflang="{{ .Language.Locale }}"
-                href="{{ .Permalink }}"
-                />{{ end }}{{ end }}
-  </url>
-    {{- end -}}
-  {{- end -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Pages }}
+    {{- if and (partial "seo/indexable.html" .) (not .Sitemap.Disable) }}
+      {{- $modified := .Lastmod }}
+      {{- if or .IsHome (eq .RelPermalink "/posts/") }}
+        {{- range where site.RegularPages "Section" "posts" }}
+          {{- if gt .Lastmod $modified }}{{ $modified = .Lastmod }}{{ end }}
+        {{- end }}
+      {{- else if .IsSection }}
+        {{- range .Pages }}
+          {{- if gt .Lastmod $modified }}{{ $modified = .Lastmod }}{{ end }}
+        {{- end }}
+      {{- end }}
+      <url><loc>{{ .Permalink }}</loc>{{ if not $modified.IsZero }}<lastmod>{{ $modified.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>{{ end }}</url>
+      {{- if eq .RelPermalink "/posts/" }}
+        {{- range after 1 .Paginator.Pagers }}
+          <url><loc>{{ .URL | absURL }}</loc></url>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 </urlset>

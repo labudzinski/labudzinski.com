@@ -1,0 +1,10 @@
+{{- $items := slice -}}
+{{- range .Ancestors.Reverse -}}
+  {{- $name := .Title -}}
+  {{- if .IsHome }}{{ $name = "Blog" }}
+  {{- else if eq .RelPermalink "/posts/" }}{{ $name = "Archiwum bloga" }}
+  {{- else if eq .Kind "taxonomy" }}{{ $name = "Tematy bloga" }}{{ end -}}
+  {{- $items = $items | append (dict "name" $name "url" .Permalink) -}}
+{{- end -}}
+{{- $label := strings.TrimSuffix (printf " :: %s" site.Title) (.Scratch.Get "seoTitle") -}}
+{{- return ($items | append (dict "name" $label "url" (.Scratch.Get "canonical"))) -}}

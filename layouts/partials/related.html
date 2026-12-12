@@ -1,0 +1,17 @@
+{{- range hugo.Data.related.groups }}
+  {{- if in . $.RelPermalink }}
+    <aside class="page-section content" aria-label="Powiązane materiały">
+      <h2 class="section-head">Powiązane materiały</h2>
+      <ul>
+        {{- range . }}
+          {{- $path := . }}
+          {{- if ne $path $.RelPermalink }}
+            {{- range where site.Pages "RelPermalink" $path }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{- else }}{{ errorf "Missing related page %s" $path }}{{ end }}
+          {{- end }}
+        {{- end }}
+      </ul>
+    </aside>
+  {{- end }}
+{{- end }}

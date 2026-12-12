@@ -13,7 +13,7 @@
         <a
           class="site-nav__link{{ if $active }} site-nav__link--active{{ end }}"
           href="{{ .url | relURL }}"
-          {{- if $active }} aria-current="page"{{ end -}}
+          {{- if eq $.RelPermalink .url }} aria-current="page"{{ end -}}
         >{{ .title }}</a>
       </li>
     {{- end -}}

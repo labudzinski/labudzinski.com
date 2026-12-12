@@ -1,10 +1,19 @@
-{{- $image := .Site.Params.og_image | default "/images/og-default.png" -}}
-{{- if .Params.og_image -}}
-  {{- $image = .Params.og_image -}}
-{{- else if .Params.images -}}
-  {{- $image = index .Params.images 0 -}}
+{{- $image := .Params.og_image | default .Params.image -}}
+{{- $alt := .Params.image_alt | default .Title -}}
+{{- if and (not $image) .Params.images }}{{ $image = index .Params.images 0 }}{{ end -}}
+{{- if not $image -}}
+  {{- $image = .Site.Params.og_image -}}
+  {{- $alt = .Site.Title -}}
+  {{- if and (partial "seo/indexable.html" .) (not .IsHome) -}}
+    {{- $headline := strings.TrimSuffix (printf " :: %s" site.Title) (.Scratch.Get "seoTitle") -}}
+    {{- $canvas := ((resources.Get "images/og-default.png").Crop "4x4 TopLeft").Resize "1200x630" -}}
+    {{- $brand := images.Text site.Title (dict "color" "#ffa55d" "size" 38 "x" 72 "y" 60) -}}
+    {{- $text := images.Text $headline (dict "color" "#f4f2ee" "size" 52 "x" 72 "y" 172 "linespacing" 12) -}}
+    {{- $domain := images.Text "labudzinski.com" (dict "color" "#c6c2bc" "size" 30 "x" 72 "y" 530) -}}
+    {{- $card := $canvas.Filter $brand $text $domain -}}
+    {{- $image = $card.RelPermalink -}}
+    {{- $alt = $headline -}}
+  {{- end -}}
 {{- end -}}
-{{- if not (hasPrefix $image "http") -}}
-  {{- $image = $image | absURL -}}
-{{- end -}}
-{{- .Scratch.Set "seoImage" $image -}}
+{{- .Scratch.Set "seoImage" (absURL $image) -}}
+{{- .Scratch.Set "imageAlt" $alt -}}

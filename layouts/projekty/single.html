@@ -1,8 +1,8 @@
 {{ define "main" }}
-  {{ partial "article_breadcrumb.html" (dict "page" . "href" "/projekty/" "label" "Projekty") }}
+  {{ partial "article_breadcrumb.html" . }}
   {{- $identity := partial "project_identity.html" . -}}
   {{- $platforms := partial "project_platforms.html" . -}}
-  <article class="article detail-page project-page" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <article class="article detail-page project-page" itemscope itemtype="https://schema.org/{{ if .Params.appstore }}MobileApplication{{ else if .Params.homepage }}WebSite{{ else }}SoftwareSourceCode{{ end }}">
     <meta itemprop="author" content="{{ .Site.Params.author }}">
     {{- with .Params.license -}}
       <meta itemprop="license" content="{{ $.Params.license_url | default . }}">
@@ -10,7 +10,7 @@
     {{- with .Params.logo -}}
       <meta itemprop="image" content="{{ . | absURL }}">
     {{- end -}}
-    {{- with .Params.github -}}
+    {{- with and (not .Params.homepage) .Params.github -}}
       <meta itemprop="codeRepository" content="{{ . }}">
     {{- end -}}
 
@@ -56,6 +56,7 @@
 
     <div class="detail-body"><div class="article__body content" itemprop="description">{{ .Content }}</div></div>
 
+    {{ partial "related.html" . }}
     <footer class="article__footer">
       {{ partial "back_link.html" (dict "href" "/projekty/" "label" "← projekty") }}
     </footer>

@@ -1,4 +1,4 @@
-{{- $noindex := or (eq .Kind "404") (.Params.noindex) (eq .Kind "term") (eq .Kind "taxonomy") -}}
+{{- $noindex := not (partial "seo/indexable.html" .) -}}
 {{- $directives := slice -}}
 {{- if $noindex -}}
   {{- $directives = $directives | append "noindex" -}}
@@ -7,18 +7,17 @@
 {{- end -}}
 {{- $directives = $directives | append "follow" -}}
 {{- if not $noindex -}}
-  {{- $directives = $directives | append "max-image-preview:large" "max-snippet:-1" "max-video-preview:-1" -}}
+  {{- $directives = $directives | append "max-image-preview:large" "max-video-preview:-1" -}}
+  {{- if not (or .Params.nosnippet (isset .Params "maxsnippet")) -}}
+    {{- $directives = $directives | append "max-snippet:-1" -}}
+  {{- end -}}
 {{- end -}}
 {{- if .Params.noarchive -}}
   {{- $directives = $directives | append "noarchive" -}}
 {{- end -}}
 {{- if .Params.nosnippet -}}
   {{- $directives = $directives | append "nosnippet" -}}
-{{- end -}}
-{{- if .Params.maxsnippet -}}
+{{- else if isset .Params "maxsnippet" -}}
   {{- $directives = $directives | append (printf "max-snippet:%v" .Params.maxsnippet) -}}
 {{- end -}}
 <meta name="robots" content="{{ delimit $directives ", " }}">
-{{- if not $noindex -}}
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-{{- end -}}

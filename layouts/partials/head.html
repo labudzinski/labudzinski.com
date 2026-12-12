@@ -1,3 +1,11 @@
+{{- $url := .Permalink -}}
+{{- $number := 1 -}}
+{{- if in (slice "section" "taxonomy" "term") .Kind -}}
+  {{- $number = .Paginator.PageNumber -}}
+  {{- $url = .Paginator.URL | absURL -}}
+{{- end -}}
+{{- .Scratch.Set "canonical" $url -}}
+{{- .Scratch.Set "pageNumber" $number -}}
 {{- partial "seo/title.html" . -}}
 {{- partial "seo/description.html" . -}}
 {{- partial "seo/og-image.html" . -}}
@@ -10,6 +18,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f3f0">
+{{- partial "security/headers.html" . -}}
+{{- partial "head/assets.html" . -}}
 <script src="/js/theme-init.js?v={{ substr (md5 (readFile "static/js/theme-init.js")) 0 10 }}"></script>
 <title>{{ $title }}</title>
 {{- with $desc -}}
@@ -20,17 +30,17 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="{{ .Permalink }}">
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ $url }}">
 {{- partial "seo/hreflang.html" . -}}
 {{- partial "seo/pagination.html" . -}}
 {{- partial "social/og.html" (dict "ctx" . "title" $title "desc" $desc "image" $image) -}}
 {{- partial "social/twitter.html" (dict "ctx" . "title" $title "desc" $desc "image" $image) -}}
-{{- partial "head/assets.html" . -}}
-{{- partial "security/headers.html" . -}}
+{{ end }}
+
 {{- partial "ai/meta.html" . -}}
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | absURL }}">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}">
-<link rel="author" href="{{ .Site.BaseURL }}">
+<link rel="author" href="{{ "o-mnie/" | absURL }}">
 {{- with .Site.Params.github -}}
 <link rel="me" href="{{ . }}">
 {{- end -}}
@@ -38,4 +48,4 @@
 <link rel="me" href="{{ . }}">
 {{- end -}}
 {{- partial "google_analytics.html" . -}}
-{{- partial "jsonld.html" . -}}
+{{ if ne .Kind "404" }}{{ partial "jsonld.html" . }}{{ end }}

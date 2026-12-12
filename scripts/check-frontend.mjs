@@ -174,11 +174,11 @@ test('the theme is restored before rendering, including storage errors', () => {
   const source = readFileSync(new URL('../static/js/theme-init.js', import.meta.url), 'utf8');
   for (const [saved, expected] of [['light', 'light'], ['dark', 'dark'], ['auto', 'auto'], ['invalid', 'auto'], [null, 'auto']]) {
     const root = {dataset: {}, classList: {add() {}}};
-    vm.runInNewContext(source, {document: {documentElement: root}, localStorage: {getItem: () => saved}});
+    vm.runInNewContext(source, {document: {documentElement: root, addEventListener() {}}, localStorage: {getItem: () => saved}});
     assert.equal(root.dataset.theme, expected);
   }
   const root = {dataset: {}, classList: {add() {}}};
-  vm.runInNewContext(source, {document: {documentElement: root}, localStorage: {getItem() {throw Error('blocked');}}});
+  vm.runInNewContext(source, {document: {documentElement: root, addEventListener() {}}, localStorage: {getItem() {throw Error('blocked');}}});
   assert.equal(root.dataset.theme, 'auto');
 });
 
@@ -208,5 +208,22 @@ test('colour tokens meet the AAA contrast ratio in both themes', () => {
     for (const [ink, fill] of [['--accent-contrast', '--accent-fill'], ['--accent-contrast', '--accent-fill-hover'], ['--segment-ink', '--segment-fill']]) {
       assert.ok(ratio(colour(ink), colour(fill)) >= 7, `${ink} on ${fill}: ${ratio(colour(ink), colour(fill)).toFixed(2)}`);
     }
+  }
+});
+
+test('navigation falls back to visible links if the deferred script fails', () => {
+  const source = readFileSync(new URL('../static/js/theme-init.js', import.meta.url), 'utf8');
+  for (const ready of [true, false]) {
+    const classes = new Set();
+    const root = {dataset: {}, classList: {add: c => classes.add(c), remove: c => classes.delete(c)}};
+    let loaded;
+    const document = {documentElement: root, addEventListener(name, callback) {
+      if (name === 'DOMContentLoaded') loaded = callback;
+    }};
+    vm.runInNewContext(source, {document});
+    assert.ok(classes.has('js'));
+    if (ready) root.dataset.menuReady = '1';
+    loaded();
+    assert.equal(classes.has('js'), ready);
   }
 });

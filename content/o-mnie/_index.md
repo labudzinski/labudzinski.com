@@ -6,6 +6,7 @@ career_start = 2002
 role = "Architekt systemów · Inżynier oprogramowania"
 technologies = ["PHP", "Java", "Go", "Python", "Swift", "C#", "JavaScript", "SQL", "Docker", "Kubernetes"]
 date = 2026-07-08T00:00:00+02:00
+lastmod = 2026-12-12
 draft = false
 aliases = ["/about/"]
 +++
@@ -19,3 +20,13 @@ Interesuje mnie nie tyle sama technologia, co sposób funkcjonowania systemów j
 ## Co robię na co dzień
 
 Na co dzień tworzę i rozwijam złożone systemy backendowe, infrastrukturę oraz architektury danych, wykorzystując technologie takie jak PHP, Java, Go, Python, Swift, C#, JavaScript, SQL, a także Docker i Kubernetes. Poza pracą realizuję własne projekty i systemy, traktując programowanie jako nieustanny eksperyment inżynieryjny.
+
+## Od projektu do wpisu
+
+W [Batch Request](/projekty/batch-request/) łączę wiele wywołań API w jedno żądanie HTTP. W [opisie wersji 3.1.2](/posts/batch-request-3-1-2/) pokazuję, co to oznacza dla aplikacji w PHP.
+
+W [DataLeakTracker](/projekty/dataleaktracker/) porządkuję źródła i chronologię incydentów. Na blogu opisuję też, [co wyciek u dostawcy oznacza dla jego klientów](/posts/wyciek-u-dostawcy-obowiazek-u-klienta/).
+
+## Kontakt
+
+W sprawach projektów i tekstów napisz na [dominik@labudzinski.com](mailto:dominik@labudzinski.com) lub skontaktuj się ze mną przez [LinkedIn](https://www.linkedin.com/in/dominik-l/).

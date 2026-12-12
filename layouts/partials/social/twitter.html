@@ -9,7 +9,7 @@
 <meta name="twitter:description" content="{{ . }}">
 {{- end -}}
 <meta name="twitter:image" content="{{ $image }}">
-<meta name="twitter:image:alt" content="{{ $ctx.Title | default $ctx.Site.Title }}">
+<meta name="twitter:image:alt" content="{{ $ctx.Scratch.Get "imageAlt" }}">
 {{- with $ctx.Site.Params.twitter -}}
 <meta name="twitter:site" content="{{ . }}">
 <meta name="twitter:creator" content="{{ . }}">

@@ -3,7 +3,7 @@ BLOGPOST ?= go run ./cmd/blogpost
 SIGNPOSTS ?= go run ./cmd/signposts
 VERIFYPOSTS ?= go run ./cmd/verifyposts
 
-.PHONY: dev build preview clean install-cli cli post sign-posts verify-posts check-frontend
+.PHONY: dev build preview clean install-cli cli post sign-posts verify-posts check-frontend check-seo
 
 dev:
 	@echo "Open: http://localhost:1313/  (use http, not https)"
@@ -38,3 +38,6 @@ verify-posts:
 
 check-frontend:
 	node --test scripts/check-frontend.mjs
+
+check-seo:
+	HUGO="$(HUGO)" bash scripts/check-seo.sh

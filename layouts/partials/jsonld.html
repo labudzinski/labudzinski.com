@@ -1,5 +1,3 @@
-{{- partial "seo/description.html" . -}}
-{{- partial "seo/og-image.html" . -}}
 {{- $author := .Site.Params.author | default .Site.Title -}}
 {{- $desc := .Scratch.Get "seoDesc" -}}
 {{- $image := .Scratch.Get "seoImage" -}}
@@ -9,7 +7,7 @@
     "@type" "Person"
     "@id" (printf "%s#person" .Site.BaseURL)
     "name" $author
-    "url" .Site.BaseURL
+    "url" (absURL "o-mnie/")
     "jobTitle" (.Site.Params.job_title | default "Software Engineer")
     "description" (.Site.Params.bio | default .Site.Params.description)
 -}}
@@ -33,24 +31,25 @@
 -}}
 {{- $graph = $graph | append $website -}}
 
-{{- if .IsHome -}}
-  {{- $homeMod := .Lastmod -}}
-  {{- range where .Site.RegularPages "Section" "posts" -}}
-    {{- if gt .Lastmod $homeMod -}}{{- $homeMod = .Lastmod -}}{{- end -}}
-  {{- end -}}
-  {{- $graph = $graph | append (dict
-      "@type" "ProfilePage"
-      "@id" (printf "%s#profile" .Permalink)
-      "url" .Permalink
-      "name" .Site.Title
-      "description" $desc
-      "mainEntity" (dict "@id" (printf "%s#person" .Site.BaseURL))
-      "inLanguage" .Site.Language.Lang
-      "dateModified" ($homeMod.Format "2006-01-02T15:04:05Z07:00")
-  ) -}}
+{{- $url := .Scratch.Get "canonical" -}}
+{{- $pageType := "WebPage" -}}
+{{- if or .IsHome (in (slice "/posts/" "/projekty/" "/sklep/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
+  {{- $pageType = "CollectionPage" -}}
+{{- else if eq .RelPermalink "/o-mnie/" -}}
+  {{- $pageType = "ProfilePage" -}}
 {{- end -}}
-
-
+{{- $page := dict
+    "@type" $pageType
+    "@id" $url
+    "url" $url
+    "name" (.Scratch.Get "seoTitle")
+    "description" $desc
+    "inLanguage" .Site.Language.Lang
+    "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
+-}}
+{{- if eq $pageType "ProfilePage" -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" (index $person "@id"))) -}}
+{{- end -}}
 {{- if and .IsPage (eq .Section "posts") -}}
   {{- $keywords := slice -}}
   {{- range .GetTerms "tags" -}}
@@ -76,62 +75,18 @@
       "copyrightNotice" (printf "© %s. AI training and TDM prohibited." $author)
   -}}
   {{- $graph = $graph | append $post -}}
-{{- else if eq .Kind "term" -}}
-  {{- $graph = $graph | append (dict
-      "@type" "CollectionPage"
-      "@id" (printf "%s#collection" .Permalink)
-      "name" (printf "Tag: %s" .Title)
-      "url" .Permalink
-      "description" $desc
-      "inLanguage" .Site.Language.Lang
-      "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
-  ) -}}
-{{- else if eq .Kind "taxonomy" -}}
-  {{- $graph = $graph | append (dict
-      "@type" "CollectionPage"
-      "@id" (printf "%s#collection" .Permalink)
-      "name" "Tags"
-      "url" .Permalink
-      "description" $desc
-      "inLanguage" .Site.Language.Lang
-      "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
-  ) -}}
 {{- end -}}
 
-{{- $breadcrumbs := slice -}}
-{{- $breadcrumbs = $breadcrumbs | append (dict "name" "Home" "url" .Site.Home.Permalink) -}}
-{{- if and (not .IsHome) (eq .Section "posts") .IsPage -}}
-  {{- with site.GetPage "/posts" -}}
-    {{- $breadcrumbs = $breadcrumbs | append (dict "name" "Posts" "url" .Permalink) -}}
-  {{- end -}}
-  {{- $breadcrumbs = $breadcrumbs | append (dict "name" .Title "url" .Permalink) -}}
-{{- else if eq .Kind "term" -}}
-  {{- with site.GetPage "/tags" -}}
-    {{- $breadcrumbs = $breadcrumbs | append (dict "name" "Tags" "url" .Permalink) -}}
-  {{- end -}}
-  {{- $breadcrumbs = $breadcrumbs | append (dict "name" .Title "url" .Permalink) -}}
-{{- else if eq .Kind "taxonomy" -}}
-  {{- $breadcrumbs = $breadcrumbs | append (dict "name" "Tags" "url" .Permalink) -}}
-{{- else if and (not .IsHome) (not (eq .Kind "404")) -}}
-  {{- $breadcrumbs = $breadcrumbs | append (dict "name" .Title "url" .Permalink) -}}
-{{- end -}}
-
-{{- if gt (len $breadcrumbs) 1 -}}
+{{- if not .IsHome -}}
   {{- $items := slice -}}
-  {{- range $i, $crumb := $breadcrumbs -}}
-    {{- $items = $items | append (dict
-        "@type" "ListItem"
-        "position" (add $i 1)
-        "name" $crumb.name
-        "item" $crumb.url
-    ) -}}
+  {{- range $i, $crumb := partial "seo/crumbs.html" . -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $crumb.name "item" $crumb.url) -}}
   {{- end -}}
-  {{- $graph = $graph | append (dict
-      "@type" "BreadcrumbList"
-      "@id" (printf "%s#breadcrumb" .Permalink)
-      "itemListElement" $items
-  ) -}}
+  {{- $id := printf "%s#breadcrumb" $url -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" $id "itemListElement" $items) -}}
+  {{- $page = merge $page (dict "breadcrumb" (dict "@id" $id)) -}}
 {{- end -}}
+{{- $graph = $graph | append $page -}}
 
 {{- $schema := dict "@context" "https://schema.org" "@graph" $graph -}}
 {{- printf `<script type="application/ld+json">%s</script>` ($schema | jsonify) | safeHTML -}}

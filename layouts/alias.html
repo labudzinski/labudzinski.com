@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Przekierowanie · {{ site.Title }}</title>
+  {{ if not (partial "seo/production.html" .) }}<meta name="robots" content="noindex, follow">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+</head>
+<body><main><p>Adres strony się zmienił. <a href="{{ .Permalink }}">Przejdź do strony docelowej</a>.</p></main></body>
+</html>

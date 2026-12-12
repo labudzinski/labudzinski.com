@@ -56,6 +56,7 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
     });
+    root.dataset.menuReady = '1';
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) closeMenu();
     });

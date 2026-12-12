@@ -10,7 +10,7 @@
   <div class="pgp-panel__drawer">
     <div class="pgp-panel__inner">
       <p class="pgp-panel__out">
-        <span class="pgp-panel__good">Podpis poprawny</span> — {{ .Site.Params.pgp_author | default "Dominik Labudzinski" }}
+        <span class="pgp-panel__good">Podpis PGP</span> — {{ .Site.Params.pgp_author | default "Dominik Labudzinski" }}
       </p>
       <p class="pgp-panel__out pgp-panel__out--key">Klucz RSA {{ .Params.pgp_key_fingerprint }}</p>
       {{- with $asc -}}

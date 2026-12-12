@@ -1,0 +1,244 @@
+"""Audit Hugo output via loopback HTTP or recheck deployed canonical URLs with --live."""
+import json
+import re
+import sys
+import threading
+import unicodedata
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from functools import partial
+from html.parser import HTMLParser
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from urllib.parse import quote, urljoin, urlsplit, unquote
+from urllib.robotparser import RobotFileParser
+from urllib.request import urlopen
+from urllib.error import HTTPError
+
+BASE = "https://labudzinski.com"
+NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+REQUIRED = {"/", "/posts/", "/o-mnie/", "/projekty/", "/sklep/", "/prywatnosc/"}
+BLOCK = re.compile(r"\b(noindex|nofollow|none|noarchive|nosnippet)\b", re.I)
+
+
+def check(condition, *details):
+    if not condition:
+        raise ValueError(" ".join(map(str, details)))
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.meta, self.ids, self.refs, self.canon = {}, set(), [], []
+        self.text = {"title": [], "h1": [], "schema": []}
+        self.active = self.lang = self.refresh = ""
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "meta":
+            key = a.get("name", a.get("property", "")).lower()
+            self.meta.setdefault(key, []).append(a.get("content", ""))
+            if a.get("http-equiv", "").lower() == "refresh":
+                self.refresh = a["content"]
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canon.append(a["href"])
+        if tag in ("title", "h1") or (tag == "script" and a.get("type") == "application/ld+json"):
+            self.active = "schema" if tag == "script" else tag
+            self.text[self.active].append("")
+        if tag == "img":
+            check(all(k in a for k in ("alt", "width", "height")), a)
+        for key in ("href", "src"):
+            if key in a:
+                self.refs.append((tag, a[key]))
+        for candidate in a.get("srcset", "").split(","):
+            if candidate.strip():
+                self.refs.append(("source", candidate.split()[0]))
+
+    def handle_data(self, data):
+        if self.active:
+            self.text[self.active][-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == self.active or (tag == "script" and self.active == "schema"):
+            self.active = ""
+
+    def one(self, key):
+        values = self.text.get(key, self.meta.get(key, []))
+        check(len(values) == 1 and values[0].strip(), key, values)
+        return values[0].strip()
+
+
+def sitemap(data):
+    root = ET.fromstring(data)
+    check(root.tag == NS + "urlset", root.tag)
+    urls = {}
+    for entry in root:
+        loc = entry.findtext(NS + "loc")
+        check(entry.tag == NS + "url" and loc and loc.startswith(BASE + "/"), loc)
+        path = urlsplit(loc).path
+        check(loc == BASE + path and path.endswith("/") and path not in urls, loc)
+        date = entry.findtext(NS + "lastmod")
+        urls[path] = datetime.fromisoformat(date.replace("Z", "+00:00")) if date else None
+    return urls
+
+
+def robots(data):
+    rules = RobotFileParser()
+    rules.parse(data.decode().splitlines())
+    return rules
+
+
+def validate(page, path, titles, descriptions):
+    url = BASE + path
+    check(page.lang == "pl" and page.canon == [url] and not page.refresh, path, page.canon)
+    check(page.one("og:url") == url and page.one("og:locale") == "pl_PL", path)
+    for bot in ("robots", "googlebot", "bingbot"):
+        check(not BLOCK.search(" ".join(page.meta.get(bot, []))), path, bot)
+    check("max-image-preview:large" in page.one("robots"), path)
+    title, desc = page.one("title"), page.one("description")
+    check(title not in titles and desc not in descriptions, "duplicate", path, title, desc)
+    titles.add(title)
+    descriptions.add(desc)
+    check(len(desc) >= 30 and len(page.one("h1")) >= 3, path)
+    image = page.one("og:image")
+    check(image.startswith(BASE + "/images/") and page.one("twitter:card"), path)
+    for prefix in ("og:", "twitter:"):
+        check(page.one(prefix + "title") == title and page.one(prefix + "description") == desc, path)
+        check(page.one(prefix + "image") == image and page.one(prefix + "image:alt"), path)
+    page.refs.append(("image", image))
+    schema = json.loads(page.one("schema"))
+    graph = {node["@type"]: node for node in schema["@graph"]}
+    check(schema["@context"] == "https://schema.org" and graph["WebSite"]["url"] == BASE + "/", path)
+    person = graph["Person"]
+    check(person["url"] == BASE + "/o-mnie/" and person["name"] == page.one("author"), path)
+    check(any(n["@type"].endswith("Page") and n["url"] == url for n in graph.values()), path)
+    if path == "/o-mnie/":
+        check(graph["ProfilePage"]["mainEntity"]["@id"] == person["@id"], path)
+    if path != "/":
+        crumbs = graph["BreadcrumbList"]["itemListElement"]
+        check(crumbs[0]["item"] == BASE + "/" and crumbs[-1]["item"] == url, path)
+        for i, crumb in enumerate(crumbs, 1):
+            check(crumb["position"] == i and crumb["name"], path)
+            page.refs.append(("crumb", crumb["item"]))
+    if re.fullmatch(r"/posts/[^/]+/", path):
+        post = graph["BlogPosting"]
+        check(post["url"] == url and post["headline"] == page.one("h1"), path)
+        check(post["author"]["@id"] == person["@id"] and post["image"] == image, path)
+        check(post["datePublished"] == page.one("article:published_time"), path)
+        check(post["dateModified"] == page.one("article:modified_time"), path)
+
+
+def fetch(origin, path, mime=None):
+    url = origin + path
+    with urlopen(url, timeout=15) as response:
+        check(response.status == 200 and response.url == url, url, response.url)
+        check(not BLOCK.search(" ".join(response.headers.get_all("X-Robots-Tag", []))), url)
+        check(not mime or response.headers.get_content_type() in mime, url, response.headers)
+        return response.read()
+
+
+def audit(origin, root=None):
+    rules = robots(fetch(origin, "/robots.txt", {"text/plain"}))
+    check(rules.site_maps() == [BASE + "/sitemap.xml"], "sitemap declaration")
+    urls = sitemap(fetch(origin, "/sitemap.xml", {"application/xml", "text/xml"}))
+    check(REQUIRED <= urls.keys(), "missing required routes", REQUIRED - urls.keys())
+    articles = {p for p in urls if re.fullmatch(r"/posts/[^/]+/", p)}
+    check(articles and urls["/"] == max(urls[p] for p in articles), "home lastmod")
+    pages, links, assets, titles, descriptions = {}, {}, set(), set(), set()
+    routes = set(urls)
+    if root:
+        routes.update("/" + quote(unicodedata.normalize("NFC", str(f.relative_to(root)).removesuffix("index.html")))
+                      for f in root.rglob("*.html"))
+    for path in sorted(routes):
+        page = Page(fetch(origin, path, {"text/html"}).decode("utf-8"))
+        pages[path] = page
+        if page.refresh:
+            check(page.canon and page.canon[0].startswith(BASE + "/"), path)
+            check(path not in urls and len(page.canon) == 1 and page.refresh.endswith(page.canon[0]), path)
+            continue
+        if path.startswith("/tags/") or path == "/404.html":
+            check("noindex" in page.one("robots") and path not in urls, path)
+        else:
+            check(path in urls, "missing from sitemap", path)
+            validate(page, path, titles, descriptions)
+        links[path] = set()
+    for path, page in pages.items():
+        for tag, ref in page.refs:
+            u = urlsplit(urljoin(BASE + path, ref))
+            if u.hostname not in ("labudzinski.com", "www.labudzinski.com"):
+                continue
+            check(u.netloc == "labudzinski.com" and u.scheme == "https", path, ref)
+            dest = quote(u.path, safe="/%")
+            if dest in pages:
+                check(not pages[dest].refresh, "link to alias", path, ref)
+                check(not u.fragment or unquote(u.fragment) in pages[dest].ids, "fragment", path, ref)
+                if tag == "a" and path in links:
+                    links[path].add(dest)
+            else:
+                assets.add(dest)
+    for path in assets:
+        data = fetch(origin, path)
+        if path == "/index.xml":
+            feed = ET.fromstring(data)
+            check({item.text for item in feed.findall("./channel/item/link")} <=
+                  {BASE + p for p in articles}, "noncanonical RSS entry")
+        if path.endswith(".css"):
+            for resource in re.findall(r"url\([\"']?(/[^\"')]+)", data.decode()):
+                fetch(origin, resource)
+    for bot in ("Googlebot", "Bingbot", "DuckDuckBot"):
+        for path in routes | assets | {"/sitemap.xml"}:
+            check(rules.can_fetch(bot, BASE + path), bot, path)
+    check(len({pages[p].one("og:image") for p in urls}) == len(urls), "duplicate social cards")
+    reached, pending = set(), {"/"}
+    while pending:
+        path = pending.pop()
+        reached.add(path)
+        pending.update(links[path] - reached)
+    check(links.keys() - reached <= {"/404.html"}, "orphan pages", links.keys() - reached)
+    archive = {link for p, targets in links.items() if p == "/posts/" or p.startswith("/posts/page/")
+               for link in targets if link in articles}
+    check(archive == articles, "posts missing from archive", articles - archive)
+    try:
+        fetch(origin, "/seo-missing-72e8/")
+    except HTTPError as error:
+        check(error.code == 404, error)
+    else:
+        raise ValueError("soft 404")
+    print(f"SEO OK: {len(urls)} canonical URLs, {len(articles)} articles, "
+          f"{len(routes)} HTML routes, {len(assets)} linked resources")
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def private_build(root):
+    rules = robots((root / "robots.txt").read_bytes())
+    check(not rules.can_fetch("Googlebot", "/") and not rules.site_maps(), root)
+    check(not sitemap((root / "sitemap.xml").read_bytes()), root)
+    for f in root.rglob("*.html"):
+        page = Page(f.read_text(encoding="utf-8"))
+        check("noindex" in page.one("robots"), f)
+    print("Non-production OK:", root.name)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--live"]:
+        audit(BASE)
+    else:
+        production, dev, preview = map(Path, sys.argv[1:])
+        private_build(dev)
+        private_build(preview)
+        with HTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(production))) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                audit(f"http://127.0.0.1:{server.server_port}", production)
+            finally:
+                server.shutdown()

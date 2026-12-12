@@ -1,0 +1,9 @@
+groups = [
+  ["/posts/moj-backup/", "/posts/backup-schrodingera/"],
+  ["/projekty/batch-request/", "/posts/batch-request-3-1-2/", "/posts/query-w-http-rozmyslania-po-lekturze-rfc-10008/"],
+  ["/projekty/dataleaktracker/", "/posts/wyciek-u-dostawcy-obowiazek-u-klienta/", "/posts/mydr-systemowa-awaria-nie-wyciek/"],
+  ["/projekty/lemricfit/", "/posts/programowanie-wlasnego-organizmu/", "/posts/motywacja-a-dyscyplina/"],
+  ["/sklep/detektywi-z-wifi/", "/posts/wydalem-ksiazke-detektywi-z-wi-fi/"],
+  ["/posts/nowa-stara-ksiazka/", "/posts/nowa-ksiazka-wstep/"],
+  ["/posts/przechowywanie-hasel-w-bazie/", "/posts/szyfrowanie-plikow-w-trakcie-przesylania/"]
+]

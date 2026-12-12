@@ -1,0 +1,11 @@
+{{- $image := resources.Get (strings.TrimPrefix "/" .Destination) -}}
+{{- if and $image (in (slice "png" "jpeg") $image.MediaType.SubType) (gt $image.Width 1280) -}}
+  {{- $small := $image.Resize "640x webp q82" -}}
+  {{- $large := $image.Resize "1280x webp q82" -}}
+  <picture>
+    <source type="image/webp" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w" sizes="(max-width: 760px) 94vw, 720px">
+    <img src="{{ .Destination }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
+  </picture>
+{{- else -}}
+  <img src="{{ .Destination }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

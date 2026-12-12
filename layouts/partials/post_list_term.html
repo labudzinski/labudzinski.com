@@ -1,6 +1,6 @@
 {{- $dateFormat := site.Params.date_format | default "2006-01-02" -}}
 <div class="post-feed">
-  {{- range .Pages.ByDate.Reverse -}}
+  {{- range .Paginator.Pages -}}
     {{ partial "post_feed_item.html" (dict "post" . "dateFormat" $dateFormat) }}
   {{- end -}}
 </div>

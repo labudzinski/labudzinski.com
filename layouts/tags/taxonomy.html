@@ -1,7 +1,12 @@
 {{ define "main" }}
   <section class="page-section" aria-labelledby="section-tagi">
     {{ partial "page_heading.html" (dict "title" "tagi" "id" "section-tagi") }}
-    {{ partial "tag_chips.html" dict }}
+    <ul class="tag-chips">
+      {{ range .Paginator.Pages }}
+        <li class="tag-chips__item"><a class="tag-chips__link" href="{{ .RelPermalink }}">{{ .LinkTitle }} <span class="tag-chips__count">({{ len .Pages }})</span></a></li>
+      {{ end }}
+    </ul>
+    {{ partial "pagination.html" . }}
     <hr class="zine-rule zine-rule--solid">
   </section>
   {{ partial "page_footer.html" . }}

@@ -1,5 +1,5 @@
 <ul class="shop-list">
-  {{- range .pages.ByDate.Reverse -}}
-    {{ partial "shop_product_card.html" (dict "page" .) }}
+  {{- range $i, $page := .pages.ByDate.Reverse -}}
+    {{ partial "shop_product_card.html" (dict "page" $page "first" (eq $i 0)) }}
   {{- end -}}
 </ul>

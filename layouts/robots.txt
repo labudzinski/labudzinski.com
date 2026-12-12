@@ -1,3 +1,4 @@
+{{ if partial "seo/production.html" . -}}
 # TDM opt-out — EU Directive 2019/790 Art. 4(3), W3C TDMRep
 # https://www.w3.org/2022/tdmrep/
 TDM-Reservation: 1
@@ -126,3 +127,7 @@ Allow: /
 # TDM:     {{ "tdm-policy.json" | absURL }}
 
 Sitemap: {{ "sitemap.xml" | absURL }}
+{{ else -}}
+User-agent: *
+Disallow: /
+{{ end -}}

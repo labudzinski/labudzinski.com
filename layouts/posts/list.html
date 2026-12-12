@@ -1,7 +1,6 @@
 {{ define "main" }}
-  {{- $paginator := .Paginate (.Pages.ByDate.Reverse) -}}
   <section class="page-section" aria-labelledby="section-posts">
-    <header class="collection-heading"><p class="eyebrow">Notatki z praktyki</p><h1 class="page-title" id="section-posts">Archiwum bloga</h1><p>Architektura, bezpieczeństwo, programowanie i wszystko, co pomiędzy.</p></header>
+    <header class="collection-heading"><p class="eyebrow">Notatki z praktyki</p><h1 class="page-title" id="section-posts">Archiwum bloga{{ if .Paginator.HasPrev }} — strona {{ .Paginator.PageNumber }}{{ end }}</h1><p>Architektura, bezpieczeństwo, programowanie i wszystko, co pomiędzy.</p></header>
     {{ partial "post_list_paginator.html" . }}
     <hr class="zine-rule zine-rule--solid">
   </section>

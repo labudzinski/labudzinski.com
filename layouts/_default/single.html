@@ -1,5 +1,5 @@
 {{ define "main" }}
-  {{ with .Parent }}{{ partial "article_breadcrumb.html" (dict "page" $ "href" .RelPermalink "label" .Title) }}{{ end }}
+  {{ partial "article_breadcrumb.html" . }}
   <article class="article detail-page">
     <header class="article__header detail-header">
       <h1 class="article__title">{{ .Title }}</h1>

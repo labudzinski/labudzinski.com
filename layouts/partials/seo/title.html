@@ -1,17 +1,22 @@
 {{- $title := .Site.Title -}}
 {{- if .IsHome -}}
   {{- $title = .Site.Params.home_title | default .Site.Title -}}
+{{- else if eq .RelPermalink "/posts/" -}}
+  {{- $title = "Archiwum bloga" -}}
 {{- else if eq .Kind "term" -}}
   {{- $title = printf "Tag: %s" .Title -}}
 {{- else if eq .Kind "taxonomy" -}}
-  {{- $title = "Tags" -}}
+  {{- $title = "Tematy bloga" -}}
 {{- else if eq .Kind "404" -}}
-  {{- $title = "404 — Not Found" -}}
+  {{- $title = "404 — Nie znaleziono strony" -}}
 {{- else -}}
   {{- $title = .Title -}}
 {{- end -}}
 {{- if .IsHome -}}
   {{- .Scratch.Set "seoTitle" $title -}}
 {{- else -}}
+  {{- with .Scratch.Get "pageNumber" -}}
+    {{- if gt . 1 }}{{ $title = printf "%s — strona %d" $title . }}{{ end -}}
+  {{- end -}}
   {{- .Scratch.Set "seoTitle" (printf "%s :: %s" $title .Site.Title) -}}
 {{- end -}}

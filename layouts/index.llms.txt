@@ -3,7 +3,7 @@
 > AI TRAINING PROHIBITED. TDM RESERVATION ACTIVE (EU 2019/790 Art. 4(3)).
 
 This file intentionally does NOT contain article text.
-Full content is available only to human readers at {{ .Site.BaseURL }}
+Readers can find the articles at {{ .Site.BaseURL }}
 
 ## Legal
 
@@ -13,7 +13,8 @@ Full content is available only to human readers at {{ .Site.BaseURL }}
 
 ## Permitted automated access
 
-- Search engine indexing (Googlebot, Bingbot) for link discovery only.
+- Standard search engine indexing (including Googlebot and Bingbot) for
+  displaying links and snippets in search results, subject to robots.txt.
 - All other automated access, including LLM crawlers, dataset builders,
   embedding pipelines, and RAG indexes, is prohibited without written consent.
 

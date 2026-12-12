@@ -7,6 +7,14 @@
     </div>
     {{ partial "post_list.html" (dict "context" . "section" "posts" "limit" 7 "feature_first" true "show_more" true "show_more_text" "Wszystkie wpisy →" "show_more_url" "/posts/") }}
   </section>
+  <section class="page-section content" aria-labelledby="section-praktyka">
+    {{ partial "section_head.html" (dict "title" "Z warsztatu" "id" "section-praktyka") }}
+    <ul>
+      <li><a href="/posts/moj-backup/">Jak robię kopie zapasowe na MacBooku</a> i <a href="/posts/backup-schrodingera/">dlaczego warto sprawdzić odtwarzanie danych</a></li>
+      <li><a href="/posts/batch-request-3-1-2/">Wiele wywołań API w jednym żądaniu HTTP</a> i <a href="/projekty/batch-request/">biblioteka Batch Request dla PHP</a></li>
+      <li><a href="/projekty/dataleaktracker/">Jak dokumentuję incydenty w DataLeakTracker</a> i <a href="/posts/wyciek-u-dostawcy-obowiazek-u-klienta/">co wyciek u dostawcy oznacza dla klientów</a></li>
+    </ul>
+  </section>
   <section class="page-section topics-section" aria-labelledby="section-tematy">
     <p class="eyebrow" id="section-tematy">Przeglądaj według tematu</p>
     {{ partial "tag_chips.html" (dict "limit" 8 "show_more" true "show_more_text" "Wszystkie tematy →" "show_more_url" "/tags/") }}

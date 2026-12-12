@@ -1,7 +1,7 @@
 {{- $page := .page -}}
 <li class="shop-card">
   {{ with $page.Params.image }}
-  <div class="shop-card__artwork"><figure class="shop-card__cover"><a href="{{ $page.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $page.Params.image_alt | default $page.Title }}" width="320" height="480" loading="lazy" decoding="async"></a></figure></div>
+  <div class="shop-card__artwork"><figure class="shop-card__cover"><a href="{{ $page.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ $page.Params.image_alt | default $page.Title }}" width="653" height="935" {{ if $.first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async"></a></figure></div>
   {{ end }}
   <div class="shop-card__body">
     <p class="shop-card__format">{{ partial "icon.html" (dict "name" "book") }} Książka · {{ site.Params.author }}</p>

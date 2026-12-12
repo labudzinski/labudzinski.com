@@ -1,5 +1,7 @@
 {{- $desc := .Site.Params.description -}}
-{{- if .Params.description -}}
+{{- if eq .Kind "404" -}}
+  {{- $desc = "Nie znaleziono strony. Przejdź do bloga Dominika Labudzinskiego." -}}
+{{- else if .Params.description -}}
   {{- $desc = .Params.description -}}
 {{- else if .Description -}}
   {{- $desc = .Description -}}
@@ -14,7 +16,7 @@
 {{- else if eq .Kind "taxonomy" -}}
   {{- $desc = printf "Wszystkie tagi na blogu %s." .Site.Params.author -}}
 {{- else if eq .Section "posts" -}}
-  {{- $desc = printf "Archiwum wpisów na blogu %s." .Site.Params.author -}}
+  {{- $desc = "Wpisy Dominika Labudzinskiego o projektowaniu systemów, bezpieczeństwie aplikacji i pracy z danymi. Znajdziesz tu też notatki z własnych projektów." -}}
 {{- else if eq .Section "sklep" -}}
   {{- $desc = .Params.description | default (printf "Sklep %s — książki i materiały." .Site.Params.author) -}}
 {{- else if eq .Section "projekty" -}}
@@ -23,4 +25,7 @@
   {{- $desc = .Params.description | default (printf "O autorze: %s." .Site.Params.author) -}}
 {{- end -}}
 {{- $desc = $desc | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- with .Scratch.Get "pageNumber" -}}
+  {{- if gt . 1 }}{{ $desc = printf "Strona %d. %s" . $desc }}{{ end -}}
+{{- end -}}
 {{- .Scratch.Set "seoDesc" $desc -}}

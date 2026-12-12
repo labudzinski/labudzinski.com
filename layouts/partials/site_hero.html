@@ -7,7 +7,7 @@
   {{- if .IsHome -}}
   <p class="eyebrow">Blog · {{ .Site.Params.author }}</p>
   <h1 class="site-hero__name">Architektura, bezpieczeństwo <span class="accent-text">i kod.</span></h1>
-  <p class="site-hero__lead">{{ .Site.Params.description }}</p>
+  <p class="site-hero__lead">{{ .Description }}</p>
   <div class="site-hero__actions">
     <a class="button button--primary" href="#wpisy">Czytaj wpisy {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
     <a class="button button--quiet" href="{{ "/o-mnie/" | relURL }}">O mnie {{ partial "icon.html" (dict "name" "arrow") }}</a>

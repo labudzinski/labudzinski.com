@@ -1,7 +1,13 @@
 {{ define "main" }}
   <section class="page-section" aria-labelledby="section-{{ .Title | urlize }}">
     {{ partial "page_heading.html" (dict "title" .Title "id" (printf "section-%s" (.Title | urlize))) }}
+    {{ if eq .Data.Term "bezpieczenstwo" }}
+      <p><a href="{{ (site.GetPage "/tags/bezpieczeństwo").RelPermalink }}">Pozostałe wpisy o bezpieczeństwie</a></p>
+    {{ else if eq .Data.Term "bezpieczeństwo" }}
+      <p><a href="/tags/bezpieczenstwo/">Zobacz też analizę CVE-2026-8778 w archiwum „Bezpieczenstwo”</a></p>
+    {{ end }}
     {{ partial "post_list_term.html" . }}
+    {{ partial "pagination.html" . }}
     <hr class="zine-rule zine-rule--solid">
   </section>
   {{ partial "page_footer.html" . }}

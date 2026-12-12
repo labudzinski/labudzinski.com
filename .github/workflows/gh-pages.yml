@@ -46,6 +46,12 @@ jobs:
           fi
           hugo --minify --gc
 
+      - name: Validate generated pages before upload
+        run: |
+          bash scripts/check-seo.sh public
+          make check-frontend
+          go test ./...
+
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v3

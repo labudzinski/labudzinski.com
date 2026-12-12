@@ -41,6 +41,14 @@ disabled = true
     target = 'static'
 
   [[module.mounts]]
+    source = 'static/images'
+    target = 'assets/images'
+
+  [[module.mounts]]
+    source = 'static/css'
+    target = 'assets/css'
+
+  [[module.mounts]]
     source = 'layouts'
     target = 'layouts'
 
