@@ -1,0 +1,27 @@
+<div class="recipe-method">
+  <section class="recipe-ingredients" aria-labelledby="skladniki">
+    <h2 id="skladniki">Składniki</h2>
+    {{ with .Page.Params.servings }}<p>{{ . }}</p>{{ end }}
+    {{ $groups := .Page.Params.ingredient_groups | default (slice (dict "items" .Page.Params.ingredients)) }}
+    {{ range $groups }}
+      {{ with .title }}<h3>{{ . }}</h3>{{ end }}
+      <ul>
+        {{ range .items }}
+          <li><label><input type="checkbox"><span>{{ . }}</span></label></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </section>
+  <section class="recipe-steps" aria-labelledby="przygotowanie">
+    <h2 id="przygotowanie">Przygotowanie</h2>
+    {{ range $i, $step := .Page.Params.steps }}
+      <div class="recipe-step">
+        <h3 id="krok-{{ add $i 1 }}"><span>{{ add $i 1 }}.</span> {{ $step.title }}</h3>
+        {{ with $step.image }}
+          {{ partial "recipe_image.html" (merge $step (dict "lazy" true "step" true)) }}
+        {{ end }}
+        {{ $.Page.RenderString (dict "display" "block") $step.text }}
+      </div>
+    {{ end }}
+  </section>
+</div>

@@ -27,6 +27,13 @@ links = [["Wszystkie projekty", "/projekty/"], ["GitHub", "github"]]
 extra = "Biblioteki i aplikacje"
 
 [[entries]]
+title = "Kuchnia"
+url = "/kuchnia/"
+label = "Gotowanie"
+links = [["Wszystkie przepisy", "/kuchnia/"]]
+extra = "Ostatnio w kuchni"
+
+[[entries]]
 title = "Współpraca"
 url = "/wspolpraca/"
 footer_only = true

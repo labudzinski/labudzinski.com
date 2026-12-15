@@ -1,0 +1,6 @@
+{{- /* Search and Recipe JSON-LD both need a flat list, without group headings. */ -}}
+{{- $items := .Params.ingredients | default slice -}}
+{{- range .Params.ingredient_groups -}}
+  {{- $items = $items | append .items -}}
+{{- end -}}
+{{- return $items -}}

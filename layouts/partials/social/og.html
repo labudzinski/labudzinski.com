@@ -3,7 +3,7 @@
 {{- $desc := .desc -}}
 {{- $image := .image -}}
 {{- $ogType := "website" -}}
-{{- if and $ctx.IsPage (eq $ctx.Section "posts") -}}
+{{- if and $ctx.IsPage (in (slice "posts" "kuchnia") $ctx.Section) -}}
   {{- $ogType = "article" -}}
 {{- end -}}
 
@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 {{- end -}}
-{{- if and $ctx.IsPage (eq $ctx.Section "posts") -}}
+{{- if eq $ogType "article" -}}
 <meta property="article:published_time" content="{{ $ctx.Date.Format "2006-01-02T15:04:05Z07:00" }}">
 <meta property="article:modified_time" content="{{ $ctx.Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
 <meta property="article:author" content="{{ "o-mnie/" | absURL }}">

@@ -1,0 +1,16 @@
+{{- with .image -}}
+  {{- with resources.Get (strings.TrimPrefix "/" .) -}}
+    <figure class="recipe-image">
+      <img src="{{ $.image | relURL }}" width="{{ .Width }}" height="{{ .Height }}"
+           alt="{{ $.image_alt }}" {{ if $.lazy }}loading="lazy"{{ end }}>
+      {{ with $.image_credit }}
+        <figcaption>
+          {{ if not $.step }}{{ .caption | default "Przykładowe podanie" }} · {{ end }}Fot. <a href="{{ .source }}" title="{{ .title }}">{{ .author }}</a>
+          · <a href="{{ .license_url }}" rel="license">{{ .license }}</a>
+        </figcaption>
+      {{ end }}
+    </figure>
+  {{- else -}}
+    {{- errorf "Brak zdjęcia przepisu w static%s" . -}}
+  {{- end -}}
+{{- end -}}

@@ -17,7 +17,7 @@ from urllib.error import HTTPError
 
 BASE = "https://labudzinski.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-REQUIRED = {"/", "/posts/", "/o-mnie/", "/uslugi/", "/wspolpraca/", "/projekty/", "/prywatnosc/"}
+REQUIRED = {"/", "/posts/", "/kuchnia/", "/o-mnie/", "/uslugi/", "/wspolpraca/", "/projekty/", "/prywatnosc/"}
 REQUIRED.update({"/en/", "/en/about/", "/en/services/", "/en/work-with-me/", "/en/projects/",
                  "/en/privacy/", "/en/projects/lemricfit/privacy/"})
 BLOCK = re.compile(r"\b(noindex|nofollow|none|noarchive|nosnippet)\b", re.I)
@@ -35,6 +35,7 @@ class Page(HTMLParser):
         self.text = {"title": [], "h1": [], "h2": [], "schema": []}
         self.active = self.lang = self.refresh = ""
         self.offer_links = set()
+        self.checkbox_count = 0
         self.alternates = {}
         self.feed(html)
         self.close()
@@ -62,6 +63,8 @@ class Page(HTMLParser):
             self.offer_links.add(a["href"])
         if tag == "input" and "data-index" in a:
             self.search_index = a["data-index"]
+        if tag == "input" and a.get("type") == "checkbox":
+            self.checkbox_count += 1
         if tag == "img":
             check(all(k in a for k in ("alt", "width", "height")), a)
         for key in ("href", "src"):
@@ -156,6 +159,20 @@ def validate(page, path, titles, descriptions):
         check(post["author"]["@id"] == person["@id"] and post["image"] == image, path)
         check(post["datePublished"] == page.one("article:published_time"), path)
         check(post["dateModified"] == page.one("article:modified_time"), path)
+    if path == "/kuchnia/":
+        check("CollectionPage" in graph, path)
+    if re.fullmatch(r"/kuchnia/[^/]+/", path):
+        recipe = graph["Recipe"]
+        check(recipe["url"] == url and recipe["name"] == page.one("h1"), path)
+        check(recipe["image"] == image and recipe["author"]["@id"] == person["@id"], path)
+        check(graph["WebPage"]["mainEntity"]["@id"] == recipe["@id"], path)
+        if "recipeYield" in recipe:
+            check(recipe["recipeYield"], path)
+        check(len(recipe["recipeIngredient"]) == page.checkbox_count > 0 and recipe["recipeInstructions"], path)
+        check({"skladniki", "przygotowanie"} <= page.ids, path)
+        for step in recipe["recipeInstructions"]:
+            check(step["@type"] == "HowToStep" and step["name"] and step["text"], path)
+            page.refs.append(("step", step["url"]))
 
 
 def fetch(origin, path, mime=None):
@@ -174,11 +191,13 @@ def audit(origin, root=None):
     check(REQUIRED <= urls.keys(), "missing required routes", REQUIRED - urls.keys())
     check(not any(p.startswith("/sklep/") for p in urls), "shop in sitemap")
     articles = {p for p in urls if re.fullmatch(r"/posts/[^/]+/", p)}
+    recipes = {p for p in urls if re.fullmatch(r"/kuchnia/[^/]+/", p)}
+    check(recipes, "missing recipes")
     check(articles and urls["/"] == max(urls[p] for p in articles), "home lastmod")
     pages, links, assets, titles, descriptions = {}, {}, set(), set(), set()
     routes = set(urls)
     if root:
-        for name in ("posts", "tags", "blog", "index.xml"):
+        for name in ("posts", "kuchnia", "tags", "blog", "index.xml"):
             check(not (root / "en" / name).exists(), "unexpected English blog output", name)
         routes.update("/" + quote(unicodedata.normalize("NFC", str(f.relative_to(root)).removesuffix("index.html")))
                       for f in root.rglob("*.html"))
@@ -206,13 +225,13 @@ def audit(origin, root=None):
             check(not target.fragment or unquote(target.fragment) in pages[target.path].ids, "search fragment", item)
         offers = pages[services].offer_links
         check(offers == {p for p in urls if re.fullmatch(services + r"[^/]+/", p)}, "service URLs", lang)
-        expected = articles | offers if lang == "pl" else {p for p in urls if p.startswith(home) and p != home}
+        expected = articles | recipes | offers if lang == "pl" else {p for p in urls if p.startswith(home) and p != home}
         check(expected <= {item["url"] for item in items}, "incomplete search index", lang)
     for path in urls:
         page = pages[path]
         home = "/en/" if page.lang == "en" else "/"
         check(page.search_index == pages[home].search_index, "wrong search index", path)
-        if path.startswith("/posts/"):
+        if path.startswith(("/posts/", "/kuchnia/")):
             check(not page.alternates, "unexpected blog translation", path)
             continue
         locale = "en-US" if page.lang == "en" else "pl-PL"

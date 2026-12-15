@@ -2,7 +2,11 @@
 {{- range site.Pages -}}
   {{- if and (in (slice "page" "section") .Kind) (not .Draft) (not .Params.noindex) -}}
     {{- $title := cond (eq .RelPermalink "/posts/") "Archiwum bloga" .Title -}}
-    {{- $items = $items | append (dict "title" $title "url" .RelPermalink "terms" (delimit (.Params.tags | default slice) " ")) -}}
+    {{- $terms := .Params.tags | default slice -}}
+    {{- if eq .Section "kuchnia" -}}
+      {{- $terms = slice "kuchnia przepisy" | append .Keywords | append (partial "recipe_ingredients.html" .) -}}
+    {{- end -}}
+    {{- $items = $items | append (dict "title" $title "url" .RelPermalink "terms" (delimit $terms " ")) -}}
   {{- end -}}
 {{- end -}}
 {{- $index := resources.FromString (printf "search-%s.json" site.Language.Lang) ($items | jsonify) | fingerprint -}}

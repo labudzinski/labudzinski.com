@@ -1,0 +1,4 @@
+<p class="recipe-meta">
+  {{ with .Params.servings }}<span>{{ partial "icon.html" (dict "name" "servings") }} {{ . }}</span>{{ end }}
+  {{ with .Params.duration }}<span>{{ partial "icon.html" (dict "name" "clock") }} {{ . }}</span>{{ end }}
+</p>

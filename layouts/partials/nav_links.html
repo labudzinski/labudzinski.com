@@ -5,9 +5,10 @@
   {{- $pages := (site.GetPage (.section | default .url)).Pages.ByTitle -}}
   {{- if in (slice "/uslugi/" "/en/services/") .url }}{{ $pages = $pages.ByWeight }}{{ end -}}
   {{- if eq .url "/" }}{{ $pages = first 3 (site.GetPage "/posts").RegularPages.ByDate.Reverse }}{{ end -}}
+  {{- if eq .url "/kuchnia/" }}{{ $pages = first 3 $pages.ByDate.Reverse }}{{ end -}}
   {{- range $pages -}}
     {{- if not (or .Draft .Params.noindex) -}}
-      {{- $links = $links | append (dict "title" .Title "url" .RelPermalink) -}}
+      {{- $links = $links | append (dict "title" (cond (eq .Section "kuchnia") .LinkTitle .Title) "url" .RelPermalink) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

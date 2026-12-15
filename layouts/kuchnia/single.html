@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <article class="recipe">
+    <header class="recipe-header">
+      <div class="recipe-byline">
+        {{ partial "back_link.html" (dict "href" .Parent.RelPermalink "label" "← Kuchnia") }}
+        <span>{{ .Site.Params.author }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time></span>
+      </div>
+      <h1>{{ .Title }}</h1>
+      <div class="recipe-tools">
+        {{ partial "recipe_meta.html" . }}
+        <nav class="recipe-actions" aria-label="Przejdź do części przepisu">
+          <a href="#skladniki">Składniki {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
+          <a href="#przygotowanie">Przygotowanie {{ partial "icon.html" (dict "name" "arrow-down") }}</a>
+        </nav>
+      </div>
+    </header>
+    <div class="recipe-body content">
+      {{ partial "recipe_image.html" .Params }}
+      {{ .Content }}
+    </div>
+    <footer class="article__footer">
+      {{ partial "back_link.html" (dict "href" .Parent.RelPermalink "label" "← Wszystkie przepisy") }}
+    </footer>
+  </article>
+{{ end }}

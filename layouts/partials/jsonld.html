@@ -33,7 +33,7 @@
 
 {{- $url := .Scratch.Get "canonical" -}}
 {{- $pageType := "WebPage" -}}
-{{- if or .IsHome (in (slice "/posts/" "/projekty/" "/en/projects/" "/en/services/" "/uslugi/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
+{{- if or .IsHome (in (slice "/posts/" "/kuchnia/" "/projekty/" "/en/projects/" "/en/services/" "/uslugi/") .RelPermalink) (in (slice "term" "taxonomy") .Kind) -}}
   {{- $pageType = "CollectionPage" -}}
 {{- else if in (slice "/o-mnie/" "/en/about/") .RelPermalink -}}
   {{- $pageType = "ProfilePage" -}}
@@ -62,6 +62,33 @@
       "provider" (dict "@id" (index $person "@id"))
       "mainEntityOfPage" (dict "@id" $url)
   ) -}}
+{{- end -}}
+{{- if and .IsPage (eq .Section "kuchnia") -}}
+  {{- $id := printf "%s#recipe" $url -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" $id)) -}}
+  {{- $steps := slice -}}
+  {{- range $i, $step := .Params.steps -}}
+    {{- $steps = $steps | append (dict
+        "@type" "HowToStep"
+        "name" $step.title
+        "text" ($.RenderString $step.text | plainify | htmlUnescape | strings.TrimSpace)
+        "url" (printf "%s#krok-%d" $url (add $i 1))
+    ) -}}
+  {{- end -}}
+  {{- $recipe := dict
+      "@type" "Recipe"
+      "@id" $id
+      "url" $url
+      "name" .Title
+      "description" $desc
+      "image" $image
+      "author" (dict "@id" (index $person "@id"))
+      "datePublished" (.Date.Format "2006-01-02")
+      "recipeIngredient" (partial "recipe_ingredients.html" .)
+      "recipeInstructions" $steps
+  -}}
+  {{- with .Params.servings }}{{ $recipe = merge $recipe (dict "recipeYield" .) }}{{ end -}}
+  {{- $graph = $graph | append $recipe -}}
 {{- end -}}
 {{- if and .IsPage (eq .Section "posts") -}}
   {{- $keywords := slice -}}

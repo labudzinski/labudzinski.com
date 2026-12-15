@@ -13,7 +13,7 @@
         {{- end }}
       {{- end }}
       <url><loc>{{ .Permalink }}</loc>{{ if not $modified.IsZero }}<lastmod>{{ $modified.Format "2006-01-02T15:04:05Z07:00" }}</lastmod>{{ end }}</url>
-      {{- if eq .RelPermalink "/posts/" }}
+      {{- if in (slice "/posts/" "/kuchnia/") .RelPermalink }}
         {{- range after 1 .Paginator.Pagers }}
           <url><loc>{{ .URL | absURL }}</loc></url>
         {{- end }}
