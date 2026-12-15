@@ -45,7 +45,6 @@
 {{- partial "social/twitter.html" (dict "ctx" . "title" $title "desc" $desc "image" $image) -}}
 {{ end }}
 
-{{- partial "ai/meta.html" . -}}
 {{ if eq .Lang "pl" }}<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | absURL }}">{{ end }}
 <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "sitemap.xml" | absURL }}">
 <link rel="author" href="{{ (site.GetPage "/o-mnie").Permalink }}">

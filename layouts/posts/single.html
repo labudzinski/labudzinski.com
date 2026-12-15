@@ -18,7 +18,12 @@
       {{ partial "related.html" . }}
       {{ partial "giscus.html" . }}
       <footer class="article__footer">
-        {{ partial "back_link.html" . }}
+        {{- range .CurrentSection.Paginator.Pagers }}
+          {{- if in .Pages $ }}
+            {{ partial "back_link.html" (dict "href" .URL "label" "← Archiwum bloga") }}
+            {{- break }}
+          {{- end }}
+        {{- end }}
         <nav class="article-neighbours" aria-label="Inne wpisy">
           {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Nowszy wpis</span><strong>{{ .Title }}</strong>{{ partial "icon.html" (dict "name" "arrow") }}</a>{{ end }}
           {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>Poprzedni wpis</span><strong>{{ .Title }}</strong>{{ partial "icon.html" (dict "name" "arrow") }}</a>{{ end }}

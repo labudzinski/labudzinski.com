@@ -19,6 +19,7 @@
       {{ .Content }}
     </div>
     <footer class="article__footer">
+      {{ partial "related.html" . }}
       {{ partial "back_link.html" (dict "href" .Parent.RelPermalink "label" "← Wszystkie przepisy") }}
     </footer>
   </article>

@@ -1,31 +1,13 @@
-{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-{{- /* WebSub hub: Google runs pubsubhubbub.appspot.com and fetches the feed as soon as CI pings it after deploy. */ -}}
-{{- $hub := site.Params.websub_hub | default "https://pubsubhubbub.appspot.com/" -}}
 {{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <channel>
-    <title>{{ .Site.Title }}</title>
-    <link>{{ .Site.BaseURL }}</link>
-    <description>{{ .Site.Params.description }}</description>
-    <copyright>Copyright {{ .Site.Params.copyright_start | default 2019 }}-{{ now.Year }} {{ .Site.Params.author }}. AI training prohibited. {{ "ai-policy.txt" | absURL }}</copyright>
-    <language>{{ .Site.Language.Locale }}</language>
-    <atom:link href="{{ "index.xml" | absURL }}" rel="self" type="application/rss+xml"/>
-    <atom:link href="{{ $hub }}" rel="hub"/>
-    {{- with $posts }}
-    {{- $fresh := (index . 0).Lastmod }}
-    {{- range . }}{{ if gt .Lastmod $fresh }}{{ $fresh = .Lastmod }}{{ end }}{{ end }}
-    <lastBuildDate>{{ $fresh.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
-    {{- end }}
-    <ttl>60</ttl>
-    {{- range $posts }}
-    <item>
-      <title>{{ .Title }}</title>
-      <link>{{ .Permalink }}</link>
-      <guid isPermaLink="true">{{ .Permalink }}</guid>
-      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
-      <description>{{ .Description | default (.Summary | plainify | truncate 200) }}</description>
-      <dc:creator>{{ .Site.Params.author }}</dc:creator>
-    </item>
-    {{- end }}
-  </channel>
-</rss>
+{{- $channel := dict "title" site.Title "url" site.BaseURL "posts" $posts -}}
+{{- /* Keep the old subscription URLs working without advertising extra feeds in HTML. */ -}}
+{{- range slice "feed.xml" "posts/index.xml" -}}
+  {{- $rss := partial "post_feed.xml" (merge $channel (dict "path" .)) -}}
+  {{- $published := (resources.FromString . (string $rss)).RelPermalink -}}
+{{- end -}}
+{{- with site.GetPage "/tags/brandoriented" -}}
+  {{- $path := "tags/brandoriented/index.xml" -}}
+  {{- $rss := partial "post_feed.xml" (dict "path" $path "url" .Permalink "title" .Title "posts" .RegularPages.ByDate.Reverse) -}}
+  {{- $published := (resources.FromString $path (string $rss)).RelPermalink -}}
+{{- end -}}
+{{- partial "post_feed.xml" (merge $channel (dict "path" "index.xml")) | safeHTML -}}

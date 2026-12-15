@@ -185,7 +185,12 @@ def fetch(origin, path, mime=None):
 
 
 def audit(origin, root=None):
-    rules = robots(fetch(origin, "/robots.txt", {"text/plain"}))
+    robot_lines = fetch(origin, "/robots.txt", {"text/plain"})
+    rules = robots(robot_lines)
+    directives = [line.strip() for line in robot_lines.decode().splitlines()
+                  if line.strip() and not line.lstrip().startswith("#")]
+    check(directives == ["User-agent: *", "Allow: /", "Sitemap: " + BASE + "/sitemap.xml"],
+          "unexpected production robots.txt", directives)
     check(rules.site_maps() == [BASE + "/sitemap.xml"], "sitemap declaration")
     urls = sitemap(fetch(origin, "/sitemap.xml", {"application/xml", "text/xml"}))
     check(REQUIRED <= urls.keys(), "missing required routes", REQUIRED - urls.keys())
@@ -193,7 +198,8 @@ def audit(origin, root=None):
     articles = {p for p in urls if re.fullmatch(r"/posts/[^/]+/", p)}
     recipes = {p for p in urls if re.fullmatch(r"/kuchnia/[^/]+/", p)}
     check(recipes, "missing recipes")
-    check(articles and urls["/"] == max(urls[p] for p in articles), "home lastmod")
+    check(articles and urls["/"] and urls["/"] >= max(urls[p] for p in articles | recipes), "home lastmod")
+    check(urls["/posts/"] == max(urls[p] for p in articles), "archive lastmod")
     pages, links, assets, titles, descriptions = {}, {}, set(), set(), set()
     routes = set(urls)
     if root:
@@ -202,7 +208,11 @@ def audit(origin, root=None):
         routes.update("/" + quote(unicodedata.normalize("NFC", str(f.relative_to(root)).removesuffix("index.html")))
                       for f in root.rglob("*.html"))
     for path in sorted(routes):
-        page = Page(fetch(origin, path, {"text/html"}).decode("utf-8"))
+        html = fetch(origin, path, {"text/html"}).decode("utf-8")
+        page = Page(html)
+        check(not {"tdm-reservation", "tdm-policy", "gptbot", "claudebot", "perplexitybot", "anthropic-ai"}
+              .intersection(page.meta), "old AI metadata", path)
+        check("ai-policy.txt" not in html and "tdm-policy.json" not in html, "old policy links", path)
         pages[path] = page
         if page.refresh:
             check(page.canon and page.canon[0].startswith(BASE + "/"), path)
@@ -259,16 +269,25 @@ def audit(origin, root=None):
                     links[path].add(dest)
             else:
                 assets.add(dest)
+    feeds = {"/index.xml", "/feed.xml", "/posts/index.xml", "/tags/brandoriented/index.xml"}
+    assets.update(feeds)
     for path in assets:
         data = fetch(origin, path)
-        if path == "/index.xml":
+        if path in feeds:
             feed = ET.fromstring(data)
-            check({item.text for item in feed.findall("./channel/item/link")} <=
-                  {BASE + p for p in articles}, "noncanonical RSS entry")
+            self_link = feed.find("./channel/{http://www.w3.org/2005/Atom}link[@rel='self']")
+            check(self_link is not None and self_link.get("href") == BASE + path, "RSS self link", path)
+            items = [item.text for item in feed.findall("./channel/item/link")]
+            expected = articles
+            if path == "/tags/brandoriented/index.xml":
+                expected = {p for p in articles if ("a", "/tags/brandoriented/") in pages[p].refs}
+            check(items and len(items) == len(expected) and set(items) == {BASE + p for p in expected},
+                  "wrong RSS entries", path)
+            check(b"AI training prohibited" not in data and b"ai-policy.txt" not in data, "RSS policy", path)
         if path.endswith(".css"):
             for resource in re.findall(r"url\([\"']?(/[^\"')]+)", data.decode()):
                 fetch(origin, resource)
-    for bot in ("Googlebot", "Bingbot", "DuckDuckBot"):
+    for bot in ("Googlebot", "Bingbot", "DuckDuckBot", "GPTBot", "Google-Extended", "ClaudeBot"):
         for path in routes | assets | {"/sitemap.xml"}:
             check(rules.can_fetch(bot, BASE + path), bot, path)
     check(len({pages[p].one("og:image") for p in urls}) == len(urls), "duplicate social cards")
@@ -281,7 +300,11 @@ def audit(origin, root=None):
     archive = {link for p, targets in links.items() if p == "/posts/" or p.startswith("/posts/page/")
                for link in targets if link in articles}
     check(archive == articles, "posts missing from archive", articles - archive)
-    for missing in ("/seo-missing-72e8/", "/sklep/", "/sklep/detektywi-z-wifi/"):
+    for target in ("/posts/page/2/", "/kuchnia/racuchy-z-kalafiora/"):
+        sources = {p for p in urls if p != target and target in links[p]}
+        check(len(sources) >= 2, "too few canonical links", target, sources)
+    for missing in ("/seo-missing-72e8/", "/sklep/", "/sklep/detektywi-z-wifi/",
+                    "/ai-policy.txt", "/tdm-policy.json", "/llms.txt", "/llms-full.txt"):
         try:
             fetch(origin, missing)
         except HTTPError as error:

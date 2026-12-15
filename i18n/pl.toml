@@ -18,8 +18,6 @@
 "key" = "Klucz PGP"
 "cookies" = "Prywatność i cookies"
 "settings" = "Ustawienia cookies"
-"rights" = "Treści chronione prawem autorskim. Szkolenie modeli AI, ekstrakcja datasetów, embeddingi i TDM wymagają pisemnej zgody autora."
-"policy" = "Polityka AI"
 "cookieHeading" = "Prywatność i pliki cookie"
 "cookieBody" = "Za Twoją zgodą używam Google Analytics, aby sprawdzać, które wpisy są czytane i jak korzystasz z bloga. Analityczne pliki cookie (_ga, _ga_*) są opcjonalne. Bez zgody analityka pozostaje wyłączona."
 "cookieNote" = "Wybór możesz zmienić w ustawieniach cookies w stopce."

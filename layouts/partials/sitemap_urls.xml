@@ -4,8 +4,10 @@
     {{- if and (partial "seo/indexable.html" .) (not .Sitemap.Disable) }}
       {{- $modified := .Lastmod }}
       {{- if or .IsHome (eq .RelPermalink "/posts/") }}
-        {{- range where .Site.RegularPages "Section" "posts" }}
-          {{- if gt .Lastmod $modified }}{{ $modified = .Lastmod }}{{ end }}
+        {{- $sections := slice "posts" }}
+        {{- if .IsHome }}{{ $sections = $sections | append "kuchnia" }}{{ end }}
+        {{- range where .Site.RegularPages "Section" "in" $sections }}
+          {{- if and (partial "seo/indexable.html" .) (gt .Lastmod $modified) }}{{ $modified = .Lastmod }}{{ end }}
         {{- end }}
       {{- else if .IsSection }}
         {{- range .Pages }}

@@ -1,4 +1,5 @@
 groups = [
+  ["/kuchnia/pierogi-ruskie/", "/kuchnia/racuchy-z-kalafiora/"],
   ["/posts/moj-backup/", "/posts/backup-schrodingera/"],
   ["/projekty/batch-request/", "/posts/batch-request-3-1-2/", "/posts/query-w-http-rozmyslania-po-lekturze-rfc-10008/"],
   ["/projekty/dataleaktracker/", "/posts/wyciek-u-dostawcy-obowiazek-u-klienta/", "/posts/mydr-systemowa-awaria-nie-wyciek/"],
